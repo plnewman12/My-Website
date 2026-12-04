@@ -6,11 +6,11 @@
    ========================================================================== */
 
 :root {
-  --ink: #1c1c1c;
-  --muted: #5f5f5f;
-  --rule: #e0e0e0;
-  --surface: #ffffff;
-  --page: #fafafa;
+  --ink: #f2f2f2;
+  --muted: #a8a8a8;
+  --rule: #333333;
+  --surface: #141414;
+  --page: #000000;
   --accent: #333333;
   --tint: #f2f2f2;
   --column: 760px;
@@ -304,6 +304,7 @@ main {
   padding: 1.75rem;
   border-radius: var(--radius);
   background: var(--tint);
+  color: #1c1c1c;   /* light tint panel, so keep dark text */
   text-decoration: none;
   display: block;
 }
@@ -314,7 +315,7 @@ main {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: #5f5f5f;
 }
 
 .next-project strong { font-size: 1.5rem; font-weight: 600; }
