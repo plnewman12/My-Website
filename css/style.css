@@ -1,0 +1,343 @@
+/* ==========================================================================
+   Shared styles for the portfolio + case study pages.
+   Layout follows the P04 wireframes: one centred reading column,
+   each section = heading, rule, then body text / figure / screens / tokens.
+   Each case study sets its own --accent and --tint on <body>.
+   ========================================================================== */
+
+:root {
+  --ink: #1c1c1c;
+  --muted: #5f5f5f;
+  --rule: #e0e0e0;
+  --surface: #ffffff;
+  --page: #fafafa;
+  --accent: #333333;
+  --tint: #f2f2f2;
+  --column: 760px;
+  --radius: 10px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-weight: 300;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--page);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: inherit; }
+
+/* ---------- Site header / footer ---------- */
+
+.site-header,
+.site-footer {
+  max-width: var(--column);
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.site-header nav,
+.site-footer nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+
+.site-header a,
+.site-footer a { text-decoration: none; }
+
+.site-header a:hover,
+.site-footer a:hover,
+.site-header a[aria-current="page"] { color: var(--accent); }
+
+.site-footer {
+  border-top: 1px solid var(--rule);
+  margin-top: 4rem;
+  color: var(--muted);
+}
+
+/* ---------- Main column ---------- */
+
+main {
+  max-width: var(--column);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ---------- Hero (wireframe "hero" stencil) ---------- */
+
+.hero { padding: 2.5rem 0 2rem; }
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hero h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.5rem, 7vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.hero .subtitle {
+  margin: 0 0 2rem;
+  font-size: 1.25rem;
+  color: var(--muted);
+  max-width: 34em;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem 1.5rem;
+  margin: 0;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--rule);
+}
+
+.meta dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.meta dd { margin: 0.25rem 0 0; font-weight: 400; }
+
+.hero-image {
+  margin: 2.5rem 0 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--tint);
+}
+
+.hero-image img { width: 100%; }
+
+/* ---------- Sections (prose / figure / pair / tokens stencils) ---------- */
+
+.section { padding: 2.75rem 0 0; }
+
+.section > h2 {
+  margin: 0 0 0.85rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 2px solid var(--rule);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.section h3 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.section p { margin: 0 0 1rem; }
+
+/* Two-up: challenge + solution */
+.two-up {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.two-up h3 { margin-top: 0.25rem; color: var(--accent); }
+
+/* Figure: one large image */
+.figure { margin: 1.25rem 0 0; }
+.figure + p { margin-top: 1.5rem; }
+
+.figure img {
+  width: 100%;
+  border-radius: var(--radius);
+  background: var(--tint);
+}
+
+.figure figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* Screens: a gallery of phone / desktop screens */
+.screens {
+  display: grid;
+  gap: 1.25rem;
+  margin: 1.25rem 0 0;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--tint);
+}
+
+.screens--phone { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.screens--desktop { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+.screens figure { margin: 0; }
+
+.screens img {
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.12);
+}
+
+.screens--phone img { max-width: 220px; margin: 0 auto; }
+.screens--desktop img { border-radius: 6px; }
+
+.screens figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Tokens: colour swatches + illustrations */
+.swatches,
+.illustrations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 1.25rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.swatches li { width: 88px; font-size: 0.8rem; }
+
+.swatch {
+  width: 88px;
+  height: 88px;
+  border-radius: var(--radius);
+  border: 1px solid rgb(0 0 0 / 0.08);
+  margin-bottom: 0.5rem;
+}
+
+.swatches code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.illustrations li {
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+}
+
+.illustrations img { max-height: 96px; object-fit: contain; }
+
+/* ---------- Home page project cards ---------- */
+
+.intro { padding: 3rem 0 1rem; }
+
+.intro h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.25rem, 6vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.intro p { font-size: 1.2rem; color: var(--muted); max-width: 32em; }
+
+.projects {
+  display: grid;
+  gap: 2rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-card {
+  display: block;
+  text-decoration: none;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-card:hover,
+.project-card:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.08);
+}
+
+.project-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.project-card .card-body { padding: 1.25rem 1.5rem 1.5rem; }
+
+.project-card h2 { margin: 0 0 0.35rem; font-size: 1.5rem; font-weight: 600; }
+
+.project-card p { margin: 0; color: var(--muted); }
+
+/* ---------- Next project link ---------- */
+
+.next-project {
+  margin-top: 3.5rem;
+  padding: 1.75rem;
+  border-radius: var(--radius);
+  background: var(--tint);
+  text-decoration: none;
+  display: block;
+}
+
+.next-project span {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.next-project strong { font-size: 1.5rem; font-weight: 600; }
+
+.next-project:hover strong { color: var(--accent); }
+
+/* ---------- Case study themes (from each project's palette) ---------- */
+
+.theme-myfirstaid {
+  --accent: #c2566a;   /* deepened from #F08A97 for text contrast */
+  --tint: #fffdec;
+}
+
+.theme-puffinplannin {
+  --accent: #c24000;   /* deepened from #FF5400 for text contrast */
+  --tint: #f1eee9;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 600px) {
+  body { font-size: 1rem; }
+  .two-up { grid-template-columns: 1fr; gap: 1rem; }
+  .screens { padding: 1rem; }
+  .screens--phone { grid-template-columns: repeat(2, 1fr); }
+}
