@@ -4,44 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MyFirstAid — Case Study | Paige Newman</title>
-  <meta name="description" content="MyFirstAid: a calm, illustrated first aid guide app for preteens and up.">
+  <meta name="description" content="MyFirstAid: designing a first aid app for preteens and up.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Knewave&family=Martel+Sans:wght@800&family=Open+Sans:wdth,wght@75,400;75,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body id="top" class="theme-myfirstaid">
+<body class="theme-myfirstaid">
 
   <header class="site-header">
-    <a href="index.html">Paige Newman</a>
-    <nav aria-label="Projects">
-      <a href="myfirstaid.html" aria-current="page">MyFirstAid</a>
-      <a href="puffinplannin.html">Puffinplannin</a>
-    </nav>
+    <a class="nav-work" href="index.html#work">Work</a>
+    <a class="nav-logo" href="index.html" aria-label="Paige Newman — home">
+      <img src="images/shared/logo-creature.svg" width="60.4545" height="64.4228" alt="">
+    </a>
+    <a class="nav-contact" href="index.html#contact">Contact</a>
   </header>
 
-  <main>
+  <main class="case-study">
 
     <!-- Hero -->
     <section class="hero">
-      <p class="eyebrow">Case Study · Mobile App</p>
       <h1>MyFirstAid</h1>
-      <p class="subtitle">A calm, friendly first aid guide that helps younger users diagnose and treat common injuries without feeling overwhelmed.</p>
+      <p class="subtitle">Designing a First Aid app for preteens and up</p>
       <dl class="meta">
-        <div><dt>Role</dt><dd>UX/UI Designer</dd></div>
-        <div><dt>Platform</dt><dd>Mobile app</dd></div>
-        <div><dt>Audience</dt><dd>Preteens and up</dd></div>
-        <div><dt>Tools</dt><dd>Figma</dd></div>
+        <div><dt>Tools</dt><dd>Figma &amp; Illustrator</dd></div>
+        <div><dt>Class</dt><dd>Web &amp; User Interface Design</dd></div>
       </dl>
-      <figure class="hero-image">
-        <img src="images/myfirstaid/hero.jpg" width="2000" height="1334"
-             alt="A smartphone displaying the MyFirstAid launch screen: a pink first aid kit logo on a soft cream background.">
+      <figure class="hero-mockup">
+        <img src="images/myfirstaid/mockup-phone.png" width="4096" height="2731"
+             alt="A smartphone displaying the MyFirstAid launch screen.">
       </figure>
     </section>
 
-    <!-- Challenge and Proposed Solution -->
+    <!-- Challenge & Proposed Solution -->
     <section class="section" id="challenge">
-      <h2>Challenge and Proposed Solution</h2>
+      <h2>Challenge &amp; Proposed Solution</h2>
       <div class="two-up">
         <div>
           <h3>Challenge</h3>
@@ -55,18 +52,14 @@
     </section>
 
     <!-- Research -->
-    <section class="section" id="research">
+    <section class="section section--tight" id="research">
       <h2>Research</h2>
       <p>There are countless first aid mobile apps on the market, but they are often overwhelming. They show graphic images and overload the user with information which can be stressful for a younger audience. From my research, I extracted a persona likely to use MyFirstAid.</p>
-    </section>
-
-    <!-- Persona -->
-    <section class="section" id="persona">
-      <h2>Persona</h2>
-      <p>Joey Albright is a fourteen year old boy who has zero experience in giving first aid. He spends most of his free time playing basketball outside and riding his skateboard with friends. He’s watched his friends get countless injuries, whether it be scrapes, bruises or broken bones. Each time Joey feels a sense of guilt over not knowing how to help and he is quick to panic.</p>
-      <figure class="figure">
-        <img src="images/myfirstaid/persona.png" width="1000" height="600" loading="lazy"
-             alt="Persona card for Joey Albright, age 14, with his bio, goals and frustrations.">
+      <figure class="figure figure--persona bleed">
+        <div class="crop">
+          <img src="images/myfirstaid/persona.png" width="1000" height="600" loading="lazy"
+               alt="Persona card for Joey Albright. Bio: Joey Albright is a fourteen year old boy who has zero experience in giving first aid. He spends most of his free time playing basketball outside and riding his skateboard with friends. Frustrations: He’s watched his friends get countless injuries, whether it be scrapes, bruises or broken bones. Each time Joey feels a sense of guilt over not knowing how to help and he is quick to panic. Goal: Joey wants to be able to help administer first aid to himself and his friends in case of an emergency, instead of having to seek assistance from an adult.">
+        </div>
       </figure>
     </section>
 
@@ -75,25 +68,24 @@
       <h2>Process</h2>
       <p>The first step in the design process was to figure out a successful structure for MyFirstAid. First, I mapped out the different paths a user could take in the app and what options would be given to them. I didn’t want to overwhelm the user with choices, so I kept it to three primary paths: Tools, Diagnose and Treatment. I then built a user flow that walked through the task of diagnosing an injury through the app.</p>
 
-      <h3>Sketches</h3>
-      <figure class="figure">
+      <figure class="figure figure--sketches">
         <img src="images/myfirstaid/sketches.png" width="1002" height="760" loading="lazy"
-             alt="A sheet of hand-drawn thumbnail sketches exploring the MyFirstAid home, diagnosis and treatment screens.">
-        <figcaption>Early thumbnail sketches of the key screens.</figcaption>
+             alt="A sheet of six hand-drawn sketches exploring first aid app screens: bleeding, choking and burns categories, a safety questionnaire, a body diagram and step-by-step treatment.">
+        <figcaption>Six of the original 36 sketches I made to explore what direction the app should go in. &nbsp;I had a wide range of ideas from walking someone through calling 911 to tracking an ambulance to my final idea I ended up developing.</figcaption>
       </figure>
 
-      <h3>System Map</h3>
-      <figure class="figure">
+      <figure class="figure figure--sysmap bleed">
         <img src="images/myfirstaid/system-map.png" width="1402" height="414" loading="lazy"
-             alt="System map branching from Home into three paths: Tools, Diagnose and Treatment.">
-        <figcaption>Three primary paths keep choices simple: Tools, Diagnose and Treatment.</figcaption>
+             alt="System map branching from First Aid into three paths: Supplies/Tools, Diagnose and Treatment, each with its options.">
+        <figcaption>System map showcasing the three paths a user can take when they open the app, as well as what options those paths would potentially provide. I kept it simple with three primary options since I was designing for a younger audience.</figcaption>
       </figure>
 
-      <h3>User Flow</h3>
-      <figure class="figure">
-        <img src="images/myfirstaid/user-flow.png" width="1888" height="904" loading="lazy"
-             alt="User flow diagram for diagnosing an injury, from opening the app through the questionnaire to a diagnosis.">
-        <figcaption>User flow for diagnosing an injury.</figcaption>
+      <figure class="figure figure--flow bleed">
+        <div class="crop">
+          <img src="images/myfirstaid/user-flow.png" width="1888" height="904" loading="lazy"
+               alt="User flow for diagnosing an injury: open the app, choose Diagnose, then either answer a questionnaire or choose a category and injury, until a diagnosis is provided.">
+        </div>
+        <figcaption>A system map walking through the diagnosis process on the app, showcasing how the user can branch off to a questionnaire or a list of categories.</figcaption>
       </figure>
     </section>
 
@@ -103,91 +95,90 @@
       <p>MyFirstAid offers three primary tasks for the user. First, the user can learn more about common tools used in first aid, including a first aid kit, epipens and how to practice CPR. Secondly, the user can diagnose what their injury or sickness is by answering an interactive questionnaire. Lastly, the user can read about how to properly treat their injuries and be guided with friendly illustrations. Twelve different screens were designed to show off these basic functions.</p>
 
       <h3>Home</h3>
-      <div class="screens screens--phone">
-        <figure><img src="images/myfirstaid/home-1.png" width="390" height="844" loading="lazy" alt="MyFirstAid home screen, version one."></figure>
-        <figure><img src="images/myfirstaid/home-2.png" width="390" height="844" loading="lazy" alt="MyFirstAid home screen, version two."></figure>
+      <div class="screen-pair">
+        <figure>
+          <img src="images/myfirstaid/home-1.png" width="390" height="844" loading="lazy" alt="MyFirstAid loading screen with the first aid kit logo.">
+          <figcaption>Loading screen when you first enter the app</figcaption>
+        </figure>
+        <figure>
+          <img src="images/myfirstaid/home-2.png" width="390" height="844" loading="lazy" alt="MyFirstAid home screen with Tools, Diagnose and Treatment buttons and a Call 911 button.">
+          <figcaption>Home screen with three primary options</figcaption>
+        </figure>
       </div>
-    </section>
 
-    <!-- Diagnose -->
-    <section class="section" id="diagnose">
-      <h2>Diagnose</h2>
+      <h3>Diagnose</h3>
       <p>To find a proper diagnosis, the user can choose to answer questions or scroll through a list of proper injuries to figure it out themselves. These questions consist of topics such as where the user is injured, how severe is the pain, and whether or not it is bleeding. Depending on the answers giving, the questions would become more tailored until a diagnosis is found.</p>
-      <div class="screens screens--phone">
-        <figure><img src="images/myfirstaid/diagnose-1.png" width="390" height="844" loading="lazy" alt="Diagnose screen, step one."></figure>
-        <figure><img src="images/myfirstaid/diagnose-2.png" width="390" height="844" loading="lazy" alt="Diagnose screen, step two."></figure>
-        <figure><img src="images/myfirstaid/diagnose-3.png" width="390" height="844" loading="lazy" alt="Diagnose screen, step three."></figure>
-        <figure><img src="images/myfirstaid/diagnose-4.png" width="390" height="868" loading="lazy" alt="Diagnose screen, step four."></figure>
+      <div class="screen-pair">
+        <figure>
+          <img src="images/myfirstaid/diagnose-1.png" width="390" height="844" loading="lazy" alt="Diagnose screen offering a Questionare or a list of Possible Injuries.">
+          <figcaption>Selection of q uestionnaire or list of possible injuries</figcaption>
+        </figure>
+        <figure>
+          <img src="images/myfirstaid/diagnose-2.png" width="390" height="844" loading="lazy" alt="Questionnaire screen asking where you are injured, with a grid of body parts.">
+          <figcaption>The first question is a list of body parts the user can select to help diagnose the injury</figcaption>
+        </figure>
       </div>
-    </section>
+      <div class="screen-pair screen-pair--wide-captions">
+        <figure>
+          <img src="images/myfirstaid/diagnose-3.png" width="390" height="844" loading="lazy" alt="Questionnaire screen asking how severe the pain is, with a scale of faces from No Pain to Worst Possible Pain.">
+          <figcaption>A pain scale commonly used in medical practices. The emoticons make it simple for younger audiences to process</figcaption>
+        </figure>
+        <figure>
+          <img src="images/myfirstaid/diagnose-4.png" width="390" height="868" loading="lazy" alt="Diagnosis screen reading “Your Diagnosis is Bug Bite” with an illustrated arm, a description and Treatment and Home buttons.">
+          <figcaption>After completing the questionnaire, the user will receive a diagnosis. They can either return home or see the treatment options.</figcaption>
+        </figure>
+      </div>
 
-    <!-- Tools -->
-    <section class="section" id="tools">
-      <h2>Tools</h2>
+      <h3>Tools</h3>
       <p>The tools page offers the user three different choices: First Aid Kit, Epipens, and CPR. The First Aid Kit would take the user to a collection of illustrated tools and supplies that are found in the average first aid kit. Clicking on a tool/supply would prompt a modal that explains how to use it and what scenarios it would be helpful in. The Epipens would take the user to an in-depth tutorial on how to administer an epipen with photos and illustrations. The CPR option would take the user to an in-depth and easy to follow tutorial on how to administer CPR with illustrations and video clips.</p>
-      <div class="screens screens--phone">
-        <figure><img src="images/myfirstaid/tools-1.png" width="390" height="844" loading="lazy" alt="Tools screen listing First Aid Kit, Epipens and CPR."></figure>
-        <figure><img src="images/myfirstaid/tools-2.png" width="390" height="844" loading="lazy" alt="Tools detail screen."></figure>
+      <div class="screen-pair screen-pair--lg screen-pair--wide-captions">
+        <figure>
+          <img src="images/myfirstaid/tools-1.png" width="390" height="844" loading="lazy" alt="Tools screen listing First Aid Kit, Epipens and CPR.">
+          <figcaption>Three paths the user can take in the tools section</figcaption>
+        </figure>
+        <figure>
+          <img src="images/myfirstaid/tools-2.png" width="390" height="844" loading="lazy" alt="Epipens screen with an illustrated walkthrough of using an epipen.">
+          <figcaption>A walkthrough of what an epipen is and how to administer one if necessary</figcaption>
+        </figure>
       </div>
-    </section>
 
-    <!-- Treatment -->
-    <section class="section" id="treatment">
-      <h2>Treatment</h2>
+      <h3>Treatment</h3>
       <p>The treatment page brings the user to a list of injuries and illnesses to choose from, as well as a search bar to help find what they’re looking for. Once the user clicks on one of the options, they are brought to a page that breaks down what the injury or illness is and how to treat it with helpful illustrations and step by step instructions.</p>
-      <div class="screens screens--phone">
-        <figure><img src="images/myfirstaid/treatment-1.png" width="390" height="844" loading="lazy" alt="Treatment screen with a searchable list of injuries and illnesses."></figure>
-        <figure><img src="images/myfirstaid/treatment-2.png" width="390" height="844" loading="lazy" alt="Treatment detail screen with illustrated step-by-step instructions."></figure>
+      <div class="screen-pair screen-pair--lg screen-pair--wide-captions">
+        <figure>
+          <img src="images/myfirstaid/treatment-1.png" width="390" height="844" loading="lazy" alt="Treatment screen with a search bar and a list of injuries and illnesses.">
+          <figcaption>List of common injuries and illnesses paired with a search bar for efficiency</figcaption>
+        </figure>
+        <figure>
+          <img src="images/myfirstaid/treatment-2.png" width="390" height="844" loading="lazy" alt="Bug Bites treatment screen with illustrated step-by-step instructions.">
+          <figcaption>Information about the injury and step by step instructions on how to treat it and what you need for it</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- Colors -->
-    <section class="section" id="colors">
-      <h2>Colors</h2>
-      <ul class="swatches">
-        <li><div class="swatch" style="background:#efebce"></div><code>#EFEBCE</code></li>
-        <li><div class="swatch" style="background:#a3a37f"></div><code>#A3A37F</code></li>
-        <li><div class="swatch" style="background:#3f3f2e"></div><code>#3F3F2E</code></li>
-        <li><div class="swatch" style="background:#cac184"></div><code>#CAC184</code></li>
-        <li><div class="swatch" style="background:#fffdec"></div><code>#FFFDEC</code></li>
-        <li><div class="swatch" style="background:#f08a97"></div><code>#F08A97</code></li>
-      </ul>
-      <p>The color palette is meant to be gentle on the eyes and not seem sterile and intimidating like other apps on the market.</p>
-    </section>
+    <!-- Design -->
+    <section class="section" id="design">
+      <h2>Design</h2>
+      <p>I wanted this app to provide a sense of calm even in stressful scenarios, instead of seeming sterile and overwhelming for the user. To provoke this feeling, I chose a muted color palette of greens with a single pink to add some contrast. Instead of using photos or hyperrealistic graphics, I created a set of friendly illustrations to portray the injuries as many younger people are not comfortable with looking at detailed images of blood and bodily harm.</p>
 
-    <!-- Illustrations -->
-    <section class="section" id="illustrations">
-      <h2>Illustrations</h2>
-      <ul class="illustrations">
-        <li><img src="images/myfirstaid/illo-1.png" width="650" height="662" loading="lazy" alt="Custom MyFirstAid illustration 1."></li>
-        <li><img src="images/myfirstaid/illo-2.png" width="648" height="660" loading="lazy" alt="Custom MyFirstAid illustration 2."></li>
-        <li><img src="images/myfirstaid/illo-3.png" width="652" height="654" loading="lazy" alt="Custom MyFirstAid illustration 3."></li>
-        <li><img src="images/myfirstaid/illo-4.png" width="646" height="658" loading="lazy" alt="Custom MyFirstAid illustration 4."></li>
-        <li><img src="images/myfirstaid/illo-5.png" width="646" height="652" loading="lazy" alt="Custom MyFirstAid illustration 5."></li>
-      </ul>
-      <p>Many young people can feel disturbed and frightened by images or hyper-realistic graphics of blood and injuries. To avoid this, I decided to use custom-made illustrations that create a more approachable and calm aesthetic.</p>
+      <h3 class="h3--spaced">Logo</h3>
+      <div class="logo-block">
+        <img src="images/myfirstaid/logo-mark.png" width="3083" height="1511" loading="lazy" alt="MyFirstAid logo: a pink first aid kit framed by olive leaves.">
+        <p class="wordmark">My First Aid</p>
+      </div>
+
+      <h3>Colors</h3>
+      <img class="palette" src="images/myfirstaid/color-swatches.svg" width="516" height="69" loading="lazy"
+           alt="Color palette: #3F3F2E, #A3A37F, #CAC184, #EFEBCE, #FFFDEC and #F08A97.">
     </section>
 
     <!-- What's Next -->
-    <section class="section" id="next">
+    <section class="section section--roomy" id="next">
       <h2>What’s Next?</h2>
       <p>Moving forward, I’d expand MyFirstAid by building out the entirety of the screens to show what the app would look like fully fledged out. Specifically I’d like to create an interactive first aid kit to show off the different materials and tools as well as how to use them. I’d also go back and give all of the screens a more polished look to them to feel more reliable for users.</p>
     </section>
 
-    <a class="next-project" href="puffinplannin.html">
-      <span>Next project</span>
-      <strong>Puffinplannin →</strong>
-    </a>
-
   </main>
-
-  <footer class="site-footer">
-    <span>© 2026 Paige Newman</span>
-    <nav aria-label="Footer">
-      <a href="index.html">Home</a>
-      <a href="#top">Back to top</a>
-    </nav>
-  </footer>
 
 </body>
 </html>

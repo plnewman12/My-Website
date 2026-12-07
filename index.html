@@ -4,55 +4,115 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Paige Newman — UX/UI Design</title>
-  <meta name="description" content="UX/UI design case studies by Paige Newman.">
+  <meta name="description" content="Paige Newman’s portfolio: graphic design, illustration and UX/UI case studies.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Knewave&family=Martel+Sans:wght@800&family=Open+Sans:wdth,wght@75,400;75,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <header class="site-header">
-    <a href="index.html" aria-current="page">Paige Newman</a>
-    <nav aria-label="Projects">
-      <a href="myfirstaid.html">MyFirstAid</a>
-      <a href="puffinplannin.html">Puffinplannin</a>
-    </nav>
+    <a class="nav-work" href="#work">Work</a>
+    <a class="nav-logo" href="index.html" aria-current="page" aria-label="Paige Newman — home">
+      <img src="images/shared/logo-creature.svg" width="60.4545" height="64.4228" alt="">
+    </a>
+    <a class="nav-contact" href="#contact">Contact</a>
   </header>
 
   <main>
-    <section class="intro">
-      <h1>Paige Newman</h1>
-      <p>UX/UI designer making everyday tasks feel calmer, friendlier and easier to learn.</p>
+
+    <!-- Hero -->
+    <section class="band home-hero">
+      <div class="wrap">
+        <h1>
+          <span class="kicker">Paige Newman’s</span>
+          <img class="portfolio" src="images/home/portfolio-lettering.svg" width="368" height="170" alt="Portfolio">
+        </h1>
+        <div class="hero-creature" aria-hidden="true">
+          <img src="images/home/hero-creature.svg" width="274" height="325.364" alt="">
+        </div>
+      </div>
     </section>
 
-    <ul class="projects">
-      <li>
-        <a class="project-card" href="myfirstaid.html">
-          <img src="images/myfirstaid/hero.jpg" width="2000" height="1334"
-               alt="A smartphone showing the MyFirstAid launch screen.">
-          <div class="card-body">
-            <h2>MyFirstAid</h2>
-            <p>A calm, illustrated first aid guide for preteens and up.</p>
+    <!-- About me -->
+    <section class="about" id="about" aria-labelledby="about-heading">
+      <div class="wrap">
+        <h2 id="about-heading">
+          <img class="lettering" style="--dx: -11px" src="images/home/about-me-lettering.svg" width="316" height="143" alt="About me">
+        </h2>
+        <div class="about-body">
+          <div class="portrait">
+            <img src="images/home/portrait.png" width="420" height="420" alt="Portrait of Paige Newman.">
+            <img class="scribble" src="images/home/portrait-scribble.svg" width="255.745" height="262.727" alt="">
           </div>
-        </a>
-      </li>
-      <li>
-        <a class="project-card" href="puffinplannin.html">
-          <img src="images/puffinplannin/dashboard.png" width="1440" height="1024" loading="lazy"
-               alt="The Puffinplannin dashboard screen.">
-          <div class="card-body">
-            <h2>Puffinplannin</h2>
-            <p>A friendly budgeting app that makes finances simple to learn.</p>
-          </div>
-        </a>
-      </li>
-    </ul>
-  </main>
+          <p>Hi! My name is Paige Newman and I am currently studying graphic design and journalism at the University of Nevada, Reno. I’ve always had a love for illustration and currently sell some of my art through Etsy and local conventions. &nbsp;I am always looking for new opportunities to improve and expand on my skill set.</p>
+        </div>
+      </div>
+    </section>
 
-  <footer class="site-footer">
-    <span>© 2026 Paige Newman</span>
-  </footer>
+    <!-- Skills -->
+    <section class="band skills" id="skills" aria-labelledby="skills-heading">
+      <div class="wrap">
+        <h2 id="skills-heading">
+          <img class="lettering" style="--dx: -20.5px" src="images/home/skills-lettering.svg" width="255" height="136" alt="Skills">
+        </h2>
+        <ul class="skill-list">
+          <li><span>Illustrator</span><span class="skill-bar" role="meter" aria-label="Illustrator" aria-valuemin="0" aria-valuemax="100" aria-valuenow="91"><span style="width:186px"></span></span></li>
+          <li><span>Indesign</span><span class="skill-bar" role="meter" aria-label="Indesign" aria-valuemin="0" aria-valuemax="100" aria-valuenow="74"><span style="width:150px"></span></span></li>
+          <li><span>Photoshop</span><span class="skill-bar" role="meter" aria-label="Photoshop" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62"><span style="width:127px"></span></span></li>
+          <li><span>Figma</span><span class="skill-bar" role="meter" aria-label="Figma" aria-valuemin="0" aria-valuemax="100" aria-valuenow="47"><span style="width:95px"></span></span></li>
+          <li><span>Premiere</span><span class="skill-bar" role="meter" aria-label="Premiere" aria-valuemin="0" aria-valuemax="100" aria-valuenow="66"><span style="width:134px"></span></span></li>
+          <li><span>After Effects</span><span class="skill-bar" role="meter" aria-label="After Effects" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span style="width:82px"></span></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section class="work" id="work" aria-labelledby="work-heading">
+      <div class="wrap">
+        <h2 id="work-heading">
+          <img class="lettering" style="--dx: -1.5px" src="images/home/work-lettering.svg" width="293" height="156" alt="Work">
+        </h2>
+        <ul class="work-grid">
+          <li><img class="work-fox" src="images/home/work-fox.png" width="404" height="406" loading="lazy" alt="FOX logo design."></li>
+          <li><img src="images/home/work-aspen.png" width="1048" height="1004" loading="lazy" alt="ASPEN, a Basque inspired typeface."></li>
+          <li><img src="images/home/work-pollinators.jpg" width="1200" height="800" loading="lazy" alt="“Protect Our Pollinators” monarch butterfly banner mounted on a park fence."></li>
+        </ul>
+        <a class="button" href="myfirstaid.html">All Works</a>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="band contact" id="contact" aria-labelledby="contact-heading">
+      <div class="wrap">
+        <div class="bone" aria-hidden="true"><img src="images/home/bone.svg" width="191.022" height="109.564" alt=""></div>
+        <h2 id="contact-heading">
+          <img class="lettering" style="--dx: -6.5px" src="images/home/contact-lettering.svg" width="211" height="110" alt="Contact">
+        </h2>
+        <ul class="contact-list">
+          <li>
+            <img src="images/home/icon-envelope.svg" width="41" height="41" alt="Email">
+            <a href="mailto:plnewman12@gmail.com">plnewman12@gmail.com</a>
+          </li>
+          <li>
+            <img src="images/home/icon-phone.svg" width="30" height="30" alt="Phone">
+            <a href="tel:+17754200601">(775) 420 0601</a>
+          </li>
+          <li>
+            <img src="images/home/icon-etsy.svg" width="24" height="28" alt="Etsy">
+            <a href="https://www.etsy.com/shop/puppispuppi">puppispuppi</a>
+          </li>
+          <li>
+            <img src="images/home/icon-instagram.svg" width="43" height="43" alt="Instagram">
+            <span><a href="https://www.instagram.com/paigenewmandesign/">paigenewmandesign</a><br>&amp; <a href="https://www.instagram.com/puppispuppi/">puppispuppi</a></span>
+          </li>
+        </ul>
+        <div class="jaw" aria-hidden="true"><img src="images/home/jaw.svg" width="227.476" height="130.473" alt=""></div>
+      </div>
+    </section>
+
+  </main>
 
 </body>
 </html>
