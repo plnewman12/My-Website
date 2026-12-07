@@ -460,8 +460,8 @@ main.case-study {
 }
 
 /* Hero */
-.home-hero { min-height: 431px; }
-.home-hero .wrap { padding: 102px 0 85px; }
+.home-hero { min-height: 515px; margin-top: 4px; }
+.home-hero .wrap { padding: 121.5px 0 0; }
 
 .home-hero h1 { margin: 0; font-weight: 400; }
 
@@ -474,33 +474,32 @@ main.case-study {
   line-height: 74px;
 }
 
-.home-hero .portfolio { margin-left: 24px; }
+.home-hero .portfolio { margin: 2.5px 0 0 28px; }
 
 .hero-creature {
   position: absolute;
-  left: 389.4px;
-  top: 24.2px;
-  width: 352.4px;
-  height: 387.79px;
+  left: 381.2px;
+  top: -12px;
+  width: 412.1px;
+  height: 423.1px;
   display: grid;
   place-items: center;
   pointer-events: none;
 }
 
 .hero-creature img {
-  width: 274px;
-  height: 325.36px;
+  width: 328.79px;
+  height: 346.33px;
   max-width: none;
   transform: rotate(15.84deg);
 }
 
 /* About me */
-.about { position: relative; z-index: 1; min-height: 427px; }
-.about .lettering { margin-top: -11px; }
+.about { position: relative; z-index: 1; min-height: 515px; }
 
 .about-body {
   display: grid;
-  grid-template-columns: 301px 277px;
+  grid-template-columns: 330px 277px;
   padding-bottom: 20px;
 }
 
@@ -508,7 +507,7 @@ main.case-study {
   position: relative;
   width: 241.47px;
   height: 241.47px;
-  margin: -14px 0 0 -4.21px;
+  margin: 33.84px 0 0 -3.21px;
 }
 
 .portrait > img:first-child {
@@ -527,15 +526,15 @@ main.case-study {
   max-width: none;
 }
 
-.about-body p { margin-top: 43px; }
+.about-body p { margin-top: 91px; }
 
 /* Skills */
-.skills { min-height: 414px; }
-.skills .lettering { margin-top: -9px; }
+.skills { min-height: 515px; }
+.skills .lettering { margin-top: 6px; }
 
 .skill-list {
   width: 312px;
-  margin: -5px auto 27px;
+  margin: 32px auto 27px;
   padding: 0;
   list-style: none;
 }
@@ -567,14 +566,14 @@ main.case-study {
 }
 
 /* Work */
-.work { min-height: 453px; }
-.work .lettering { margin-top: -7px; }
+.work { min-height: 524px; }
+.work .lettering { margin-top: 31px; }
 
 .work-grid {
   display: grid;
   grid-template-columns: repeat(3, 195px);
   justify-content: space-between;
-  margin: 1px 0 0;
+  margin: 21px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -586,7 +585,7 @@ main.case-study {
 .button {
   display: block;
   width: 159px;
-  margin: 37px auto 38px;
+  margin: 46px auto 38px;
   padding: 5.5px 8px;
   border-radius: 25px;
   background: var(--band);
@@ -595,19 +594,19 @@ main.case-study {
   font-weight: 700;
   text-align: center;
   text-decoration: none;
-  transform: translateX(-6.5px);
+  transform: translateX(-13.5px);
 }
 
 .button:hover,
 .button:focus-visible { text-decoration: underline; }
 
 /* Contact */
-.contact { min-height: 415px; }
-.contact .wrap { padding-top: 18px; padding-bottom: 60px; }
+.contact { min-height: 526px; }
+.contact .wrap { padding-top: 37px; padding-bottom: 40px; }
 
 .contact-list {
-  margin: 12px 0 0;
-  padding: 0 0 0 198px;
+  margin: 31px 0 0;
+  padding: 0 0 0 200px;
   list-style: none;
 }
 
@@ -619,7 +618,10 @@ main.case-study {
   font-size: 20px;
 }
 
-.contact-list li + li { margin-top: 16px; }
+.contact-list li + li { margin-top: 32px; }
+.contact-list li:nth-child(3) { margin-top: 45.5px; }
+.contact-list li:nth-child(4) { margin-top: 33.5px; align-items: start; }
+.contact-list li:nth-child(4) > span { margin-top: 5px; }
 .contact-list li > img { justify-self: center; }
 .contact-list a { text-decoration: none; }
 .contact-list a:hover,
@@ -633,10 +635,10 @@ main.case-study {
   pointer-events: none;
 }
 
-.bone { left: -11px; top: -9px; width: 215.7px; height: 208.58px; }
-.bone img { width: 191.02px; height: 109.56px; max-width: none; transform: rotate(138.54deg); }
+.bone { left: -8px; top: 1px; width: 208.97px; height: 202.08px; }
+.bone img { width: 185.06px; height: 106.15px; max-width: none; transform: rotate(138.54deg); }
 
-.jaw { left: 404px; top: 224px; width: 262.09px; height: 230.65px; }
+.jaw { left: 413px; top: 321px; width: 262.09px; height: 230.65px; }
 .jaw img { width: 227.48px; height: 130.47px; max-width: none; transform: rotate(-31.75deg); }
 
 /* ---------- Small screens ---------- */
@@ -692,7 +694,12 @@ main.case-study {
   .hero-creature { position: relative; left: auto; top: auto; width: 230px; height: 250px; margin: -20px -30px 0 auto; }
   .hero-creature img { width: 170px; height: auto; }
 
+  .home-hero, .about, .skills, .work, .contact { min-height: 0; }
+  .home-hero .wrap { padding-bottom: 20px; }
   .about-body { grid-template-columns: 1fr; justify-items: center; padding: 30px 20px 40px; }
+  .portrait { margin-top: 20px; }
+  .about-body p { margin-top: 40px; }
+  .skill-list { margin-top: 16px; padding-bottom: 20px; }
   .portrait { margin-left: 0; }
   .about-body p { max-width: 400px; }
 
