@@ -506,24 +506,24 @@ main.case-study {
 
 .portrait {
   position: relative;
-  width: 210px;
-  height: 210px;
-  margin: 2px 0 0 28px;
+  width: 241.47px;
+  height: 241.47px;
+  margin: -14px 0 0 -4.21px;
 }
 
 .portrait > img:first-child {
-  width: 210px;
-  height: 210px;
+  width: 241.47px;
+  height: 241.47px;
   border-radius: 50%;
   transform: scaleX(-1);
 }
 
 .portrait .scribble {
   position: absolute;
-  left: -22.93px;
-  top: -26.74px;
-  width: 255.75px;
-  height: 262.73px;
+  left: -26.36px;
+  top: -30.75px;
+  width: 294.07px;
+  height: 302.1px;
   max-width: none;
 }
 
