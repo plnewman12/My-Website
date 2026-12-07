@@ -13,7 +13,6 @@
   --frame: 640px;          /* Figma frame width */
   --gutter-l: 41px;        /* section headings + rules start here */
   --gutter-r: 46px;        /* rules are 553px wide */
-  --tint: #f2f2f2;
 }
 
 *,
@@ -133,14 +132,6 @@ main.case-study {
   max-width: 34em;
   font-size: 25px;
   line-height: 25px;
-}
-
-.hero .eyebrow {
-  margin: 0 0 4px;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .meta { margin: 46px 0 0; }
@@ -304,46 +295,151 @@ main.case-study {
 
 .palette { margin: 7px 0 0 13px; }
 
-/* Case-study themes (used by the screen galleries / swatches) */
-.theme-myfirstaid { --tint: #fffdec; }
+/* Case-study themes */
 .theme-myfirstaid .hero .subtitle { width: 217px; }
-.theme-puffinplannin { --tint: #f1eee9; }
-
-/* Older section blocks still used on the Puffinplannin page */
-.section h3 + .figure,
-.section h3 + .screens { margin-top: 13px; }
-.figure + p, .figure + h3, .screens + h3 { margin-top: 32px; }
 .section p + h3 { margin-top: 32px; }
 
-.screens {
-  display: grid;
-  gap: 1.25rem;
-  margin: 1.25rem 0 0;
-  padding: 1.5rem;
-  background: var(--tint);
+/* ==========================================================================
+   Puffinplannin (Figma "PuffinPlannin" frame)
+   ========================================================================== */
+
+/* The Figma frame clips the wide images at its edges */
+.theme-puffinplannin main.case-study { overflow-x: clip; }
+
+.theme-puffinplannin .hero .subtitle { width: 295px; }
+
+/* Laptop mockup to the right of the hero text */
+.hero-laptop {
+  position: absolute;
+  z-index: 1;
+  left: 201px;
+  top: 58px;
+  width: 450.1px;
+  margin: 0;
+  pointer-events: none;
 }
 
-.screens--desktop { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-.screens figure { margin: 0; }
-.screens img { width: 100%; border-radius: 6px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.12); }
-.screens figcaption { margin-top: 0.6rem; font-size: 12px; text-align: center; }
+.hero-laptop img { width: 100%; max-width: none; }
 
-.swatches,
-.illustrations {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 29px;
-  margin: 13px 0 1rem 15px;
+.figure.figure--pp-persona { --w: 659px; }
+.section p + .figure--pp-persona { margin-top: 26px; }
+
+.figure.figure--wireframes { --w: 789px; left: 0; }
+.figure--wireframes img { aspect-ratio: 789 / 391; object-fit: cover; }
+.figure--wireframes figcaption { margin-top: 18px; }
+.section p + .figure--wireframes { margin-top: 43px; }
+.section .figure--wireframes + h3 { margin-top: 35px; }
+
+.figure.figure--progress { --w: 805px; left: 14px; }
+.figure--progress img { aspect-ratio: 805 / 399; object-fit: cover; }
+.figure--progress figcaption { margin-top: 12px; }
+.section p + .figure--progress { margin-top: 62px; }
+
+/* Final desktop screens, slightly wider than the text column */
+.figure--desktop {
+  width: var(--w);
+  max-width: calc(100% + 24px);
+  margin-left: -7px;
+}
+
+.figure--desktop figcaption { width: min(481px, 100%); margin-top: 12px; }
+.section h3 + .figure--desktop { margin-top: 11px; }
+.figure--desktop + h3 { margin-top: 22px; }
+.figure--desktop + h3.h3--gap-30 { margin-top: 30px; }
+.figure--desktop + h3.h3--gap-36 { margin-top: 36px; }
+.section p + h3.h3--build { margin-top: 81px; }
+
+/* Claude AI comparison: two screens side by side, bottoms aligned */
+.claude-pair {
+  display: grid;
+  grid-template-columns: 280px 284px;
+  column-gap: 25px;
+  align-items: end;
+  width: 589px;
+  max-width: calc(100% + 40px);
+  margin: 0 0 0 -20px;
+}
+
+.section p + .claude-pair { margin-top: 53px; }
+.claude-pair figure { margin: 0; }
+.claude-pair img { width: 100%; object-fit: cover; }
+.claude-pair figure:first-child img { aspect-ratio: 280 / 202; }
+.claude-pair figure:last-child img { aspect-ratio: 284 / 205; }
+
+.claude-pair figcaption {
+  margin: 7px auto 0;
+  font-size: 12px;
+  text-align: center;
+}
+
+.claude-pair figure:first-child figcaption { max-width: 224px; }
+.claude-pair figure:last-child figcaption { width: 299px; margin-inline: -7.5px; }
+
+.theme-puffinplannin #design h3 { padding-left: 12px; }
+.theme-puffinplannin .section p + h3.h3--spaced { margin-top: 66px; }
+.pin-logo { margin: 21px 0 0 121px; }
+.pin-logo + h3 { margin-top: 38px; }
+.theme-puffinplannin .palette { margin: 13px 0 0 28px; }
+
+.theme-puffinplannin #claude { margin-top: 45px; }
+.theme-puffinplannin #design { margin-top: 49px; }
+.theme-puffinplannin #build { margin-top: 42px; }
+.theme-puffinplannin #process { margin-top: 15px; }
+.theme-puffinplannin #challenge { margin-top: 58px; }
+.theme-puffinplannin #research { margin-top: 44px; }
+.theme-puffinplannin #next { margin-top: 107px; }
+
+/* ==========================================================================
+   Work page (grid of project tiles)
+   ========================================================================== */
+
+.work-page { padding-bottom: 80px; }
+.work-page h1 { margin: 0; }
+.work-page .lettering { transform: translateX(-10.5px); }
+
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 276px);
+  justify-content: center;
+  column-gap: 36px;
+  row-gap: 37px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.swatches li { width: 60px; font-size: 12px; }
-.swatch { width: 60px; height: 60px; margin-bottom: 0.4rem; }
-.swatches code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; }
+.tile-grid li {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  box-shadow: 0 4px 4px rgb(0 0 0 / 0.25);
+}
 
-.illustrations li { width: 96px; height: 96px; display: grid; place-items: center; }
-.illustrations img { max-height: 96px; object-fit: contain; }
+.tile-grid a { display: block; width: 100%; height: 100%; }
+
+.tile-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 200ms ease;
+}
+
+.tile-grid a:hover img,
+.tile-grid a:focus-visible img { transform: scale(1.03); }
+
+.tile-grid a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* MyFirstAid tile shows the logo from the app's launch screen */
+.tile-crop { position: absolute; inset: 0; overflow: hidden; }
+.tile-grid .tile-crop img {
+  position: absolute;
+  left: 0;
+  top: -50.89%;
+  width: 100%;
+  height: 216.41%;
+  max-width: none;
+  object-fit: fill;
+}
 
 /* ==========================================================================
    Home page
@@ -560,6 +656,27 @@ main.case-study {
   }
 
   .two-up { grid-template-columns: 1fr; row-gap: 20px; padding-left: 6px; }
+
+  .hero-laptop {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: min(450px, 100%);
+    margin: -10px 0 -50px auto;
+  }
+  .theme-puffinplannin .hero .subtitle { width: auto; }
+
+  .figure--desktop { width: auto; max-width: none; margin-left: 0; }
+
+  .claude-pair { grid-template-columns: 1fr 1fr; column-gap: 12px; width: auto; max-width: none; margin-left: 0; }
+  .claude-pair figure:first-child figcaption,
+  .claude-pair figure:last-child figcaption { width: auto; max-width: none; margin-inline: 0; }
+
+  .pin-logo { width: min(293px, 80%); margin-left: auto; margin-right: auto; }
+  .theme-puffinplannin .palette { margin-left: 0; }
+
+  .work-page .lettering { width: min(293px, 70vw); transform: none; }
+  .tile-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 0 20px; }
 
   .screen-pair { --phone: 1fr; column-gap: 20px; grid-template-columns: repeat(2, 1fr); }
   .screen-pair--lg { --phone: 1fr; column-gap: 20px; }

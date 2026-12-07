@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Puffinplannin — Case Study | Paige Newman</title>
-  <meta name="description" content="Puffinplannin: a friendly budgeting app that makes finances simple and teaches mindful spending.">
+  <meta name="description" content="Puffinplannin: designing a friendly and easy to use budgeting web app.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Knewave&family=Martel+Sans:wght@800&family=Open+Sans:wdth,wght@75,400;75,700&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
 <body class="theme-puffinplannin">
 
   <header class="site-header">
-    <a class="nav-work" href="index.html#work">Work</a>
+    <a class="nav-work" href="work.html">Work</a>
     <a class="nav-logo" href="index.html" aria-label="Paige Newman — home">
       <img src="images/shared/logo-creature.svg" width="60.4545" height="64.4228" alt="">
     </a>
@@ -24,20 +24,21 @@
 
     <!-- Hero -->
     <section class="hero">
-      <p class="eyebrow">Case Study · Budgeting App</p>
       <h1>Puffinplannin</h1>
-      <p class="subtitle">A friendly, easy-to-use approach to budgeting that makes monitoring your finances simple while teaching you to spend more consciously.</p>
+      <p class="subtitle">Designing a friendly and easy to use budgeting web app</p>
       <dl class="meta">
-        <div><dt>Role</dt><dd>UX/UI Designer</dd></div>
-        <div><dt>Platform</dt><dd>Desktop app</dd></div>
-        <div><dt>Screens</dt><dd>Dashboard, Accounts, Goal, Transfer</dd></div>
-        <div><dt>Tools</dt><dd>Figma, Claude AI</dd></div>
+        <div><dt>Tools</dt><dd>Figma, Illustrator &amp; Claude AI</dd></div>
+        <div><dt>Class</dt><dd>Web &amp; User Interface Design</dd></div>
       </dl>
+      <figure class="hero-laptop">
+        <img src="images/puffinplannin/mockup-laptop.png" width="1400" height="933"
+             alt="A laptop displaying the Puffinplannin dashboard.">
+      </figure>
     </section>
 
-    <!-- Challenge and Proposed Solution -->
+    <!-- Challenge & Proposed Solution -->
     <section class="section" id="challenge">
-      <h2>Challenge and Proposed Solution</h2>
+      <h2>Challenge &amp; Proposed Solution</h2>
       <div class="two-up">
         <div>
           <h3>Challenge</h3>
@@ -51,17 +52,12 @@
     </section>
 
     <!-- Research -->
-    <section class="section" id="research">
+    <section class="section section--tight" id="research">
       <h2>Research</h2>
       <p>There is an endless amount of budgeting apps on the market, often complicated and assume the user has a good base understanding of finances, saving, and goal setting. From my research, I extracted a person likely to use Puffinplannin.</p>
-    </section>
-
-    <!-- Persona -->
-    <section class="section" id="persona">
-      <h2>Persona</h2>
-      <figure class="figure">
+      <figure class="figure figure--pp-persona bleed">
         <img src="images/puffinplannin/persona.png" width="1000" height="600" loading="lazy"
-             alt="Persona card for Arthur Wilson, with his bio, goals and frustrations around budgeting.">
+             alt="Persona card for Arthur Wilson, with his bio, frustrations and goal around budgeting.">
       </figure>
     </section>
 
@@ -70,20 +66,19 @@
       <h2>Process</h2>
       <p>The first step in the design process was to design wireframes for four screens: the dashboard, accounts, goal, and move. There are three version of each screen, each one focusing on a different priority such as the goal, money, and what to do next. I focused primarily on the idea of goal setting and moved forward with those wireframes.</p>
 
-      <h3>Wireframes</h3>
-      <figure class="figure">
+      <figure class="figure figure--wireframes bleed">
         <img src="images/puffinplannin/wireframes.png" width="1584" height="908" loading="lazy"
-             alt="Grid of greyscale wireframes: three versions each of the dashboard, accounts, goal and move screens.">
-        <figcaption>Three wireframe directions for each of the four core screens.</figcaption>
+             alt="Four greyscale wireframes: the goal, move, dashboard and accounts screens.">
+        <figcaption>Four of the original twelve wireframes I designed for Puffinplannin. I decided to move forward with these four, but I lots of changes along the way, specifically on the dashboard and goal page.</figcaption>
       </figure>
 
+      <h3>Progress</h3>
       <p>My first few attempts at my finalized screens were incredibly rough. I was unfortunately too focused on the idea of goal setting instead of everything else that goes along with finances that should be included in the app. They were also all too simple, each page only serving one main purpose instead of offering learning opportunities for the user. For example, the accounts page only had the list of accounts, but my final draft has stats on the user’s monthly income, monthly spending and the top spending categories of the month.</p>
 
-      <h3>Progress</h3>
-      <figure class="figure">
+      <figure class="figure figure--progress bleed">
         <img src="images/puffinplannin/progress.png" width="1714" height="1040" loading="lazy"
-             alt="Side-by-side comparison of early screen drafts and the more detailed final screens.">
-        <figcaption>From early drafts to final screens.</figcaption>
+             alt="Rough first iterations of the dashboard, move, goal and accounts screens in dark grey and orange.">
+        <figcaption>The rough first iterations of my four main screens. I received countless pieces of feedback from my classmates and professor which pushed me to make important changes to the design and function of the screens.</figcaption>
       </figure>
     </section>
 
@@ -92,28 +87,32 @@
       <h2>The Build</h2>
       <p>Puffinplannin offers the user a friendly and easy to use approach to budgeting and finances. The goal setting feature allows for weekly deposits to be set up so that the user does not have to actively worry about adding money to their goal. There is also an option to activate round-up deposits. Any purchase made will be rounded up to the nearest dollar and those extra cents will be added to the goal. The user can also be more aware of their spending through charts that help visualize their top spending categories and their weekly spending.</p>
 
-      <h3>Dashboard</h3>
-      <figure class="figure">
+      <h3 class="h3--build">Dashboard</h3>
+      <figure class="figure figure--desktop" style="--w: 570px">
         <img src="images/puffinplannin/dashboard.png" width="1440" height="1024" loading="lazy"
-             alt="Puffinplannin dashboard screen with balances, goal progress and spending charts.">
+             alt="Dashboard screen greeting Arthur, with goal progress toward $500, account balances and pending and recent transactions.">
+        <figcaption>My final dashboard screen shows the user’s goal progress, a small section for their accounts, as well as their pending and recent transactions.</figcaption>
       </figure>
 
       <h3>Accounts</h3>
-      <figure class="figure">
+      <figure class="figure figure--desktop" style="--w: 561px">
         <img src="images/puffinplannin/accounts.png" width="1440" height="1024" loading="lazy"
-             alt="Accounts screen listing accounts with monthly income, monthly spending and top spending categories.">
+             alt="Accounts screen listing connected accounts, monthly income and expenses, and a chart of top spending categories.">
+        <figcaption>My final accounts screen has more than just the list of the user’s connected accounts. It has a modal for the monthly income, monthly expenses and the top spending categories so that the user can an idea of how budgeting is going.</figcaption>
       </figure>
 
-      <h3>Goal</h3>
-      <figure class="figure">
+      <h3 class="h3--gap-30">Goal</h3>
+      <figure class="figure figure--desktop" style="--w: 563px">
         <img src="images/puffinplannin/goal.png" width="1440" height="1024" loading="lazy"
-             alt="Goal screen showing savings goal progress, weekly deposits and round-up deposits.">
+             alt="Goal screen showing savings progress, recent deposits, a weekly spending chart and round-up savings.">
+        <figcaption>My final goal screen shows the user’s saving progress as well as a list of their recent deposits towards the goal. The bottom half shows the user’s weekly spending and how much they’ve rounded up from their spending.</figcaption>
       </figure>
 
-      <h3>Transfer</h3>
-      <figure class="figure">
+      <h3 class="h3--gap-36">Transfer</h3>
+      <figure class="figure figure--desktop" style="--w: 563px">
         <img src="images/puffinplannin/transfer.png" width="1440" height="1024" loading="lazy"
-             alt="Transfer screen for moving money between accounts.">
+             alt="Transfer screen with from and to account pickers, an amount, frequency and date.">
+        <figcaption>My final transfer screen is the only screen that didn’t change much from my original wireframe. I wanted to keep it simple so that transferring money is not a huge hassle and not at all confusing.</figcaption>
       </figure>
     </section>
 
@@ -122,48 +121,36 @@
       <h2>Claude AI</h2>
       <p>Once my four screens were finalized, I worked with Claude AI to create a fifth screen. I allowed it access to my Figma file and asked for it to create a reports screen with my assets. Initially, it produced a screen that did not consider what the user would actually need from the reports page and also added various elements I did not ask for. With this in mind, I gave Claude a more in depth prompt that specified what the user needs to gain from the reports page and directly told it not to create anything from scratch. This prompt produced a more successful page, though I still am not fully satisfied with its layout.</p>
 
-      <h3>Claude Comparison</h3>
-      <div class="screens screens--desktop">
+      <div class="claude-pair">
         <figure>
           <img src="images/puffinplannin/claude-1.png" width="1112" height="788" loading="lazy"
-               alt="First reports screen generated by Claude AI.">
-          <figcaption>First prompt</figcaption>
+               alt="First reports screen Claude AI generated.">
+          <figcaption>Original reports screen that Claude AI created</figcaption>
         </figure>
         <figure>
           <img src="images/puffinplannin/claude-2.png" width="1102" height="784" loading="lazy"
-               alt="Revised reports screen generated by Claude AI after a more detailed prompt.">
-          <figcaption>Revised prompt</figcaption>
+               alt="Revised reports screen Claude AI generated from a more detailed prompt.">
+          <figcaption>New reports screen that Claude created with a more in depth prompt</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- Colors -->
-    <section class="section" id="colors">
-      <h2>Colors</h2>
-      <ul class="swatches">
-        <li><div class="swatch" style="background:#171515"></div><code>#171515</code></li>
-        <li><div class="swatch" style="background:#262523"></div><code>#262523</code></li>
-        <li><div class="swatch" style="background:#5e5c58"></div><code>#5E5C58</code></li>
-        <li><div class="swatch" style="background:#d4cfc6"></div><code>#D4CFC6</code></li>
-        <li><div class="swatch" style="background:#ff5400"></div><code>#FF5400</code></li>
-        <li><div class="swatch" style="background:#f7ba56"></div><code>#F7BA56</code></li>
-      </ul>
-    </section>
+    <!-- Design -->
+    <section class="section" id="design">
+      <h2>Design</h2>
+      <p>Budgeting and finances can be overwhelming, so I wanted to create a welcoming and fun overall aesthetic that makes it feel less stressful. To accomplish this, I created a color palette based off puffins: black, grey, white, orange and yellow. I also incorporated a mascot of sorts to further that approachable and lively feeling.</p>
 
-    <!-- Illustrations -->
-    <section class="section" id="illustrations">
-      <h2>Illustrations</h2>
-      <ul class="illustrations">
-        <li><img src="images/puffinplannin/illo-1.png" width="258" height="244" loading="lazy" alt="Puffin mascot illustration 1."></li>
-        <li><img src="images/puffinplannin/illo-2.png" width="258" height="244" loading="lazy" alt="Puffin mascot illustration 2."></li>
-        <li><img src="images/puffinplannin/illo-3.png" width="258" height="244" loading="lazy" alt="Puffin mascot illustration 3."></li>
-        <li><img src="images/puffinplannin/illo-4.png" width="258" height="244" loading="lazy" alt="Puffin mascot illustration 4."></li>
-      </ul>
-      <p>Budgeting and finances can be overwhelming, so I incorporated some fun illustrations to create a more welcoming and fun overall aesthetic.</p>
+      <h3 class="h3--spaced">Logo</h3>
+      <img class="pin-logo" src="images/puffinplannin/logo-pin.svg" width="293" height="278" loading="lazy"
+           alt="Puffinplannin logo: a puffin head inside an orange ring.">
+
+      <h3>Colors</h3>
+      <img class="palette" src="images/puffinplannin/color-swatches.svg" width="516" height="69" loading="lazy"
+           alt="Color palette: #171515, #262523, #5E5C58, #D4CFC6, #FF5400 and #F7BA56.">
     </section>
 
     <!-- What's Next -->
-    <section class="section" id="next">
+    <section class="section section--roomy" id="next">
       <h2>What’s Next?</h2>
       <p>Moving forward, I would expand Puffinplannin by building the reports page from scratch instead of using Claude AI so that it feels more consistent with the rest of my screens. I would also flesh out the goal page to be more in depth and offer the user more learning opportunities.</p>
     </section>
