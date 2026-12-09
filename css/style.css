@@ -299,6 +299,26 @@ main.case-study {
 .theme-myfirstaid .hero .subtitle { width: 217px; }
 .section p + h3 { margin-top: 32px; }
 
+/* "Try the prototype" pill under the final screens (Figma 176 × 38, 3px border) */
+.prototype-button {
+  display: grid;
+  place-items: center;
+  width: 176px;
+  height: 38px;
+  margin: 29px 0 0 var(--x, 0);
+  border: 3px solid var(--ink);
+  border-radius: 100px;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.prototype-button:hover,
+.prototype-button:focus-visible { background: var(--ink); color: var(--page); }
+
+.theme-myfirstaid #design { margin-top: 16px; }
+.theme-puffinplannin .prototype-button { margin-top: 34px; }
+
 /* ==========================================================================
    Puffinplannin (Figma "PuffinPlannin" frame)
    ========================================================================== */
@@ -381,7 +401,7 @@ main.case-study {
 .pin-logo + h3 { margin-top: 38px; }
 .theme-puffinplannin .palette { margin: 13px 0 0 28px; }
 
-.theme-puffinplannin #claude { margin-top: 45px; }
+.theme-puffinplannin #claude { margin-top: 34px; }
 .theme-puffinplannin #design { margin-top: 49px; }
 .theme-puffinplannin #build { margin-top: 42px; }
 .theme-puffinplannin #process { margin-top: 15px; }
@@ -674,6 +694,7 @@ main.case-study {
   .claude-pair figure:first-child figcaption,
   .claude-pair figure:last-child figcaption { width: auto; max-width: none; margin-inline: 0; }
 
+  .prototype-button { margin-left: auto; margin-right: auto; }
   .pin-logo { width: min(293px, 80%); margin-left: auto; margin-right: auto; }
   .theme-puffinplannin .palette { margin-left: 0; }
 
