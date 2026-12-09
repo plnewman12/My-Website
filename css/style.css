@@ -732,15 +732,15 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
    (--mt); images are cropped to the boxes used in Figma.
    ========================================================================== */
 
-.theme-aspen main.case-study { overflow-x: clip; padding-bottom: 68px; }
+.case-blocks main.case-study { overflow-x: clip; padding-bottom: 68px; }
 
-.theme-aspen .blk { margin-top: var(--mt, 0px); }
-.theme-aspen .section,
-.theme-aspen .aspen-hero { display: flow-root; }
+.case-blocks .blk { margin-top: var(--mt, 0px); }
+.case-blocks .section,
+.case-blocks .case-hero { display: flow-root; }
 
-.aspen-hero { text-align: center; }
+.case-hero { text-align: center; }
 
-.aspen-hero h1 {
+.case-hero h1 {
   margin: 0;
   font-family: "Knewave", system-ui, sans-serif;
   font-stretch: normal;
@@ -749,15 +749,15 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
   line-height: 77px;
 }
 
-.aspen-hero .subtitle { font-size: 25px; line-height: 25px; }
-.aspen-hero .credit { margin-right: -33px; margin-left: -13px; font-size: 19px; line-height: 25px; }
+.case-hero .subtitle { font-size: 25px; line-height: 25px; }
+.case-hero .credit { margin-right: -33px; margin-left: -13px; font-size: 19px; line-height: 25px; }
 
-.theme-aspen .section h3 { padding-left: 9px; }
-.theme-aspen .section p { padding-left: 5px; }
-.theme-aspen .section p + p { margin-top: 1lh; }
+.case-blocks .section h3 { padding-left: 9px; }
+.case-blocks .section p { padding-left: 5px; }
+.case-blocks .section p + p { margin-top: 1lh; }
 
 /* A single image, or an image cropped to its Figma box */
-.theme-aspen .fig {
+.case-blocks .fig {
   position: relative;
   width: var(--w);
   max-width: none;
@@ -766,17 +766,17 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
   margin-right: 0;
 }
 
-.theme-aspen img.cover { width: 100%; aspect-ratio: var(--ar); object-fit: cover; }
-.theme-aspen .crop { aspect-ratio: var(--ar); }
+.case-blocks img.cover { width: 100%; aspect-ratio: var(--ar); object-fit: cover; }
+.case-blocks .crop { aspect-ratio: var(--ar); }
 
-.theme-aspen .crop img {
+.case-blocks .crop img {
   left: var(--l, 0);
   top: var(--t, 0);
   width: var(--iw, 100%);
   height: var(--ih, 100%);
 }
 
-.theme-aspen figcaption {
+.case-blocks figcaption {
   position: relative;
   left: 50%;
   width: var(--cw, 100%);
@@ -787,7 +787,7 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 }
 
 /* Several images laid out across the 640px frame */
-.theme-aspen .board {
+.case-blocks .board {
   position: relative;
   width: var(--frame);
   margin-right: 0;
@@ -795,9 +795,9 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
   margin-left: calc(-1 * var(--gutter-l));
 }
 
-.theme-aspen .board-items { position: relative; height: var(--h); }
+.case-blocks .board-items { position: relative; height: var(--h); }
 
-.theme-aspen .board-items > * {
+.case-blocks .board-items > * {
   position: absolute;
   left: var(--x);
   top: var(--y);
@@ -805,13 +805,13 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
   max-width: none;
 }
 
-.theme-aspen .board figcaption {
+.case-blocks .board figcaption {
   left: var(--cx);
   max-width: none;
 }
 
-.theme-aspen .board-items > img.cover { width: var(--w); }
-.theme-aspen .poster-2 { rotate: -0.66deg; }
+.case-blocks .board-items > img.cover { width: var(--w); }
+.case-blocks .poster-2 { rotate: -0.66deg; }
 
 /* Letterform highlights, stacked down the left */
 .highlights { margin: 0; padding: 0; list-style: none; }
@@ -825,14 +825,14 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 .highlights img { flex: none; width: var(--w); aspect-ratio: 1; object-fit: cover; }
 
 /* Text starts at x 286 in the Figma frame, 267px wide */
-.theme-aspen .highlights p {
+.case-blocks .highlights p {
   flex: none;
   width: 267px;
   margin-left: calc(286px - var(--x) - var(--w));
   padding-left: 0;
 }
 
-.theme-aspen .prototype-button { margin-top: 42px; }
+.case-blocks .prototype-button { margin-top: 42px; }
 
 /* ---------- Small screens ---------- */
 
@@ -925,19 +925,20 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
   .figure.bleed figcaption { width: auto; padding: 0 20px; }
 
   /* Aspen: images fill the column, boards become a two-column grid */
-  .theme-aspen .blk { margin-top: min(var(--mt, 0px), 32px); }
-  .theme-aspen .fig { width: 100%; margin-left: 0; }
-  .theme-aspen figcaption,
-  .theme-aspen .board figcaption { left: 0; width: auto; transform: none; margin-top: 8px; }
-  .theme-aspen .board { width: auto; margin-left: 0; }
-  .theme-aspen .board-items { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
-  .theme-aspen .board-items > * { position: relative; left: auto; top: auto; width: 100%; }
-  .theme-aspen .board--posters .poster-1 { aspect-ratio: 211 / 263; object-fit: cover; object-position: 50% 50%; }
-  .theme-aspen .poster-2 { rotate: none; }
+  .case-blocks .blk { margin-top: min(var(--mt, 0px), 32px); }
+  .case-blocks .fig { width: 100%; margin-left: 0; }
+  .case-blocks figcaption,
+  .case-blocks .board figcaption { left: 0; width: auto; transform: none; margin-top: 8px; }
+  .case-blocks .board { width: auto; margin-left: 0; }
+  .case-blocks .board-items { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
+  .case-blocks .board-items > * { position: relative; left: auto; top: auto; width: 100%; }
+  .case-blocks .board--posters .poster-1 { aspect-ratio: 211 / 263; object-fit: cover; object-position: 50% 50%; }
+  .case-blocks .poster-2 { rotate: none; }
   .highlights li { gap: 16px; margin: 12px 0 0; }
   .highlights li:first-child { margin-top: 0; }
   .highlights img { width: 120px; }
-  .theme-aspen .highlights p { flex: 1; width: auto; margin-left: 0; }
-  .aspen-hero .credit { margin-right: 0; margin-left: 0; padding: 0 10px; }
-  .theme-aspen .board-items > img.cover { width: 100%; }
+  .case-blocks .highlights p { flex: 1; width: auto; margin-left: 0; }
+  .case-hero .title-long { font-size: clamp(32px, 10.5vw, 52px); line-height: 1.5; }
+  .case-hero .credit { margin-right: 0; margin-left: 0; padding: 0 10px; }
+  .case-blocks .board-items > img.cover { width: 100%; }
 }
