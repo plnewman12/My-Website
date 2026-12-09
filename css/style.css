@@ -424,55 +424,94 @@ main.case-study {
 .theme-puffinplannin #next { margin-top: 107px; }
 
 /* ==========================================================================
-   Work page (grid of project tiles)
+   Work page (category tiles) and category pages (Design, UX & UI, ...)
    ========================================================================== */
 
 .work-page { padding-bottom: 80px; }
 .work-page h1 { margin: 0; }
 .work-page .lettering { transform: translateX(-10.5px); }
 
-.tile-grid {
+/* Work: black category tiles with white lettering */
+.category-grid {
   display: grid;
   grid-template-columns: repeat(2, 276px);
   justify-content: center;
-  column-gap: 36px;
-  row-gap: 37px;
-  margin: 0;
+  column-gap: 29px;
+  row-gap: 58px;
+  margin: 16px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.tile-grid li {
+.category-grid a {
   position: relative;
+  display: block;
   aspect-ratio: 1;
-  overflow: hidden;
-  box-shadow: 0 4px 4px rgb(0 0 0 / 0.25);
-}
-
-.tile-grid a { display: block; width: 100%; height: 100%; }
-
-.tile-grid img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  border-radius: 25px;
+  background: var(--band);
   transition: transform 200ms ease;
 }
 
-.tile-grid a:hover img,
-.tile-grid a:focus-visible img { transform: scale(1.03); }
-
-.tile-grid a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-
-/* MyFirstAid tile shows the logo from the app's launch screen */
-.tile-crop { position: absolute; inset: 0; overflow: hidden; }
-.tile-grid .tile-crop img {
+/* Lettering placed as in Figma; values are % of the 276px tile */
+.category-grid img {
   position: absolute;
-  left: 0;
-  top: -50.89%;
-  width: 100%;
-  height: 216.41%;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
   max-width: none;
-  object-fit: fill;
+  height: auto;
+  pointer-events: none;
+}
+
+.category-grid a:hover,
+.category-grid a:focus-visible { transform: scale(1.03); }
+.category-grid a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+/* Category pages: lettered heading, then banners with captions */
+.category-page h1 { margin: var(--mt, 0px) 0 0; pointer-events: none; }
+.category-page .lettering { transform: translateX(var(--dx, 0)); }
+
+.banner-list {
+  width: 586px;
+  max-width: 100%;
+  margin: var(--mt, 0px) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.banner-list li + li { margin-top: 26px; }
+
+.banner {
+  position: relative;
+  display: block;
+  aspect-ratio: 586 / 276;
+  border-radius: 25px;
+  box-shadow: 0 4px 4px rgb(0 0 0 / 0.25);
+  overflow: hidden;
+}
+
+.banner .crop { position: absolute; inset: 0; }
+
+.banner .crop img {
+  left: var(--l, 0%);
+  top: var(--t, 0%);
+  width: var(--iw, 100%);
+  height: var(--ih, 100%);
+}
+
+.banner img.cover { width: 100%; height: 100%; object-fit: cover; }
+
+a.banner .crop img,
+a.banner img.cover { transition: transform 200ms ease; }
+
+a.banner:hover img,
+a.banner:focus-visible img { transform: scale(1.03); }
+a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+.banner-list p {
+  margin-top: 9px;
+  font-size: 20px;
+  text-align: center;
 }
 
 /* ==========================================================================
@@ -833,7 +872,9 @@ main.case-study {
   .theme-puffinplannin .palette { margin-left: 0; }
 
   .work-page .lettering { width: min(293px, 70vw); transform: none; }
-  .tile-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 0 20px; }
+  .category-page .lettering { width: min(var(--lw), 90vw); }
+  .category-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 0 20px; }
+  .banner-list { padding: 0 20px; }
 
   .screen-pair { --phone: 1fr; column-gap: 20px; grid-template-columns: repeat(2, 1fr); }
   .screen-pair--lg { --phone: 1fr; column-gap: 20px; }
