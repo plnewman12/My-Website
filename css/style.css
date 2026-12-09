@@ -735,4 +735,17 @@ main.case-study {
   .contact-list li { font-size: 18px; }
   .jaw { left: auto; right: -80px; }
   .bone { left: -70px; top: -40px; transform: scale(0.7); }
+
+  /* Home work thumbnails: keep inside the screen with side margins */
+  .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0 20px; }
+  .work-grid li { overflow: hidden; }
+
+  /* Case-study titles shrink to fit narrow screens */
+  .hero h1 { font-size: clamp(34px, 11vw, 52px); line-height: 1.4; }
+
+  /* Wide images run edge to edge; their captions stay inside the margins */
+  .figure.figure--progress,
+  .figure.figure--wireframes { left: 0; }
+  .bleed figcaption,
+  .figure.bleed figcaption { width: auto; padding: 0 20px; }
 }
