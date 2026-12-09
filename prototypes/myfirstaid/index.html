@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My First Aid Prototype</title>
+<meta name="claude:search" content="A clickable phone prototype of a first aid app called My First Aid. Tap through a landing screen, a home menu with Tools, Diagnose and Treatment, a short injury questionnaire with a pain scale, a diagnosis result, and illustrated treatment and Epipen guides. Soft cream background with leafy plant illustrations, olive rounded buttons and a pink Call 911 button. Works like an interactive mobile app mock-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martel+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, reassuring, friendly — the user's own Figma design, built faithfully
+   IDEA: a pocket first aid companion on a phone
+   PICTURE: the app screens themselves, inside a phone frame
+   COLOUR and TYPE: cream #efebce, olive #a3a37f, ink #3f3f2e, pink #f08a97; Martel Sans
+   LAYOUT: one 390x844 phone, scaled to fit the window; long screens scroll inside it */
+:root{--page:#efebce;--olive:#a3a37f;--ink:#3f3f2e;--pink:#f08a97;--card:#fffdec;--sand:#cac184;
+  --surround:#000;color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--surround);font-family:'Martel Sans',system-ui,sans-serif;color:var(--ink);
+  display:grid;place-items:center;overflow:hidden}
+#stage{width:390px;height:844px;transform-origin:center;flex:none}
+.device{position:relative;width:390px;height:844px;background:var(--page);overflow:hidden;border-radius:44px;
+  box-shadow:0 0 0 10px #1d1d17,0 30px 80px rgba(0,0,0,.35)}
+body.bare .device{border-radius:0;box-shadow:none}
+/* background plants: fixed behind every screen */
+.bg{position:absolute;inset:0;pointer-events:none}
+.bg img{position:absolute;width:268.623px;height:268.623px}
+/* screens */
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;display:none;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.on{display:block;animation:in .22s ease-out}
+@keyframes in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen.on{animation:none}}
+.c{position:relative;width:390px;min-height:844px}
+.abs{position:absolute}
+button,a.btn{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;text-decoration:none}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pill{background:var(--olive);border-radius:100px;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:20px;color:var(--ink);transition:filter .15s,transform .1s}
+.pill:hover,.sq:hover{filter:brightness(1.06)}.pill:active,.sq:active,.circ:active{transform:scale(.97)}
+.h1{position:absolute;left:0;top:54px;width:390px;height:94px;font-weight:900;font-size:36px;line-height:60px;text-align:center}
+.desc{font-size:16px;line-height:20px;text-align:center;display:flex;align-items:center;justify-content:center}
+.back{position:absolute;left:14px;top:16px;width:32px;height:33px;z-index:5;background:var(--page)}
+.back img{position:absolute;left:1.73px;top:1.97px;width:23.7363px;height:30.0534px}
+.b911{position:absolute;left:88px;top:770px;width:218px;height:46px;background:var(--pink);border:1.5px solid #e2e2df;
+  border-radius:8px;color:var(--page);font-weight:700;font-size:20px;z-index:4}
+.card{background:var(--card);border:6px solid var(--olive);border-radius:10px}
+.q{position:absolute;width:309px;font-weight:600;font-size:20px;line-height:25px;text-align:center;transform:translateX(-50%)}
+.prog{position:absolute;left:131px;top:16px;width:231px;text-align:center}
+.prog p{font-size:13px;line-height:25px;height:27px}
+.prog .bar{height:21px;background:var(--ink);border-radius:100px;padding:4px 6px}
+.prog .bar span{display:block;height:13px;width:44px;border-radius:100px;background:url(assets/progress-fill.svg) 0 0/100% 100%;transition:width .3s}
+/* home */
+.hb{position:absolute;left:58px;width:273px;height:232px}
+.circ{position:absolute;left:58px;top:0;width:157px;height:162px;border-radius:100px;background:var(--olive);transition:transform .1s,filter .15s}
+.circ:hover{filter:brightness(1.06)}
+.circ img{position:absolute}
+.hb .lbl{position:absolute;left:0;top:162px;width:273px;height:70px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px}
+/* questionnaire */
+.grid{position:absolute;left:88px;top:193px;width:219px;display:grid;grid-template-columns:96px 96px;gap:27px}
+.sq{width:96px;height:96px;border-radius:10px;background:var(--olive);font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;transition:filter .15s,transform .1s}
+.pain{position:absolute;left:37px;top:186px;display:flex;flex-direction:column;gap:14px}
+.pain button{display:flex;gap:17px;align-items:center;font-weight:700;font-size:22px;text-align:left;border-radius:40px;padding-right:12px}
+.pain button:hover{background:rgba(163,163,127,.25)}
+/* treatment */
+.search{position:absolute;left:55px;top:130px;width:280px;height:34px;background:var(--sand);border:0;
+  font:16px 'Martel Sans',sans-serif;color:var(--ink);padding:6px 8px 0}
+.search::placeholder{color:var(--ink);opacity:1}
+.search:focus{outline:2px solid var(--ink)}
+.tgrid{position:absolute;left:30.5px;top:193px;width:329px;display:grid;grid-template-columns:156px 156px;column-gap:17px;row-gap:41px;padding-bottom:40px}
+.tc{position:relative;width:156px;height:197px;text-align:center;cursor:pointer}
+.tc .card{height:157px}
+.tc .t{height:40px;font-weight:600;font-size:20px;line-height:60px;white-space:nowrap}
+.tc img,.tc .ia{position:absolute}
+.tc:hover .card{border-color:#8f8f6b}
+.empty{grid-column:1/-1;text-align:center;font-size:16px;padding-top:20px}
+/* long reading screens */
+.body16{font-size:16px;line-height:20px}
+ol.steps{padding-left:23px}ol.steps li{padding-left:2px}
+ol.steps.s10 li+li{margin-top:10px}ol.steps.s20 li+li{margin-top:20px}
+.il{position:relative;width:272px;height:274px;margin:0 auto}
+.il>.card{position:absolute;inset:0}
+/* overlays */
+.toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--page);
+  font-size:15px;line-height:20px;padding:12px 18px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;width:max-content;max-width:320px;text-align:center;z-index:20}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.modal{position:absolute;inset:0;background:rgba(63,63,46,.55);display:none;place-items:center;z-index:30}
+.modal.on{display:grid}
+.modal .box{background:var(--page);border-radius:24px;width:300px;padding:28px 24px;text-align:center}
+.modal h2{font-weight:900;font-size:28px;line-height:34px}
+.modal p{font-size:15px;line-height:20px;margin:10px 0 20px}
+.timer{font-size:18px;font-weight:600}
+</style>
+</head>
+<body>
+<div id="stage"><div class="device" id="device">
+  <div class="bg" aria-hidden="true">
+    <img src="assets/plant4.svg" alt="" style="left:-60.21px;top:-62.21px;rotate:179.24deg">
+    <img src="assets/plant3.svg" alt="" style="left:180.79px;top:-57.21px;rotate:-179.24deg;scale:-1 1">
+    <img src="assets/plant2.svg" alt="" style="left:-55.21px;top:596.79px;rotate:.76deg;scale:-1 1">
+    <img src="assets/plant1.svg" alt="" style="left:185.79px;top:591.79px;rotate:-.76deg">
+  </div>
+
+  <!-- LANDING -->
+  <section class="screen" id="landing" aria-label="Landing">
+    <button class="c" data-go="home" style="display:block;height:844px;width:390px" aria-label="Open My First Aid">
+      <div class="abs" style="left:26px;top:309px;width:342px;height:198px;overflow:hidden">
+        <img src="assets/logo.png" alt="" style="position:absolute;left:-18.53px;top:-18.41px;width:379.04px;height:185.33px">
+      </div>
+      <p class="abs" style="left:4px;top:467px;width:386px;height:52px;font-weight:800;font-size:36px;line-height:60px;color:#5b5b3f;text-align:center">My First Aid</p>
+    </button>
+  </section>
+
+  <!-- HOME -->
+  <section class="screen" id="home" aria-label="Home">
+    <div class="c">
+      <button class="abs" data-toast="Settings aren't designed yet" style="left:327px;top:20px;width:39px;height:42px" aria-label="Settings"><img src="assets/icon-settings.svg" alt="" width="39" height="42"></button>
+      <div class="hb" style="top:66px"><button class="circ" data-go="tools" aria-label="Tools"><img src="assets/icon-tools.svg" alt="" style="left:42px;top:46px;width:74.12px;height:70px"></button><div class="lbl">Tools</div></div>
+      <div class="hb" style="top:308px"><button class="circ" data-go="diagnose" aria-label="Diagnose"><img src="assets/icon-diagnose.svg" alt="" style="left:42px;top:35px;width:76.98px;height:92.87px"></button><div class="lbl">Diagnose</div></div>
+      <div class="hb" style="top:550px"><button class="circ" data-go="treatment" aria-label="Treatment"><img src="assets/icon-treatment.svg" alt="" style="left:44px;top:38px;width:71px;height:86px"></button><div class="lbl">Treatment</div></div>
+      <button class="b911" data-go="call911">Call 911</button>
+    </div>
+  </section>
+
+  <!-- 911 CONFIRMATION -->
+  <section class="screen" id="call911" aria-label="Call 911 confirmation">
+    <div class="c">
+      <button class="back" data-back aria-label="Back"><img src="assets/back.svg" alt=""></button>
+      <p class="abs" style="left:7px;top:66px;width:390px;height:94px;font-weight:900;font-size:36px;line-height:40px;text-align:center">Are you sure you want to call 911?</p>
+      <button class="pill abs" id="doCall" style="left:60px;top:198px;width:269px;height:66px">Call</button>
+      <button class="pill abs" data-go="home" style="left:60px;top:322px;width:269px;height:66px">Return to Home</button>
+      <div class="abs" style="left:89px;top:471px;width:213px;height:273px;overflow:hidden" aria-hidden="true">
+        <img src="assets/phone-leaves.svg" alt="" style="position:absolute;left:76.04px;top:0;width:136.965px;height:197.386px">
+        <img src="assets/phone.svg" alt="" style="position:absolute;left:0;top:14.71px;width:192.902px;height:258.301px">
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="screen" id="tools" aria-label="Tools">
+    <div class="c">
+      <button class="back" data-back aria-label="Back"><img src="assets/back.svg" alt=""></button>
+      <p class="h1">Tools</p>
+      <div class="abs" style="left:60px;top:180px;width:269px">
+        <button class="pill" data-toast="First Aid Kit isn't designed yet" style="width:269px;height:68px;font-size:22px">First Aid Kit</button>
+        <p class="desc" style="height:52px">See what’s in a typical first aid kit and how to use it</p>
+        <button class="pill" data-go="epipens" style="width:269px;height:66px;margin-top:75px">Epipens</button>
+        <p class="desc" style="height:52px">See what an Epipen is and how to use it if necessary</p>
+        <button class="pill" data-toast="CPR isn't designed yet" style="width:269px;height:66px;margin-top:75px">CPR</button>
+        <p class="desc" style="height:52px">See how to administer CPR and when to do it</p>
+      </div>
+      <button class="b911" data-go="call911">Call 911</button>
+    </div>
+  </section>
+
+  <!-- EPIPENS -->
+  <section class="screen" id="epipens" aria-label="Epipens">
+    <div class="c" style="min-height:1490px">
+      <button class="back" data-back aria-label="Back"><img src="assets/back.svg" alt=""></button>
+      <p class="h1">Epipens</p>
+      <p class="abs" style="left:5px;top:130px;width:386px;height:35px;font-weight:600;font-size:20px;line-height:25px;text-align:center">(Epinephrine Injector)</p>
+      <div class="abs card" style="left:59px;top:186px;width:272px;height:274px;padding:10px 50px 11px 54px"><img src="assets/epipen.svg" alt="Illustration of an epinephrine auto-injector" width="153" height="231"></div>
+      <p class="abs body16" style="left:24px;top:495px;width:342px">Epinephrine auto-injector treats severe allergic reactions (anaphylaxis) and asthma attacks. Anaphylaxis is a medical emergency, so contact emergency services after using epinephrine. This medication is an injection that goes into a muscle or under your skin.</p>
+      <p class="abs" style="left:0;top:645px;width:390px;height:39px;font-weight:700;font-size:22px;text-align:center">How To Use an Epipen</p>
+      <img class="abs" src="assets/epipen-photo.png" alt="A person holding an Epipen" style="left:-6px;top:697px;width:412px;height:251px;object-fit:cover">
+      <ol class="abs steps s20 body16" style="left:34.5px;top:975.5px;width:321px">
+        <li>Grasp with orange tip pointing downward</li>
+        <li>Remove the blue safety cap by pulling straight up — do not bend or twist!</li>
+        <li>Place the orange tip against the middle of the outer thigh</li>
+        <li>Push hard against the leg until you hear a pop, which signals that the injection has started</li>
+        <li>Hold in place for 3 seconds</li>
+        <li>Contact emergency services after administering epinephrine</li>
+      </ol>
+      <p class="abs" style="left:74.5px;top:1382px;width:241px;font-size:20px;line-height:20px;text-align:center">Remember “blue to the sky, orange to the thigh”</p>
+    </div>
+  </section>
+
+  <!-- DIAGNOSE -->
+  <section class="screen" id="diagnose" aria-label="Diagnose">
+    <div class="c">
+      <button class="back" data-back aria-label="Back"><img src="assets/back.svg" alt=""></button>
+      <p class="h1">Diagnose</p>
+      <div class="abs" style="left:53px;top:190px;width:283px">
+        <button class="pill" data-go="q1" style="width:269px;height:66px;margin-left:7px">Questionare</button>
+        <p class="desc" style="height:62px;margin-top:10px">Answer a selection of questions to determine possible diagnoses for the injury</p>
+        <button class="pill" data-toast="Possible Injuries isn't designed yet" style="width:269px;height:66px;margin:65px 0 0 14px">Possible Injuries</button>
+        <p class="desc" style="height:62px">View injuries and their listed symptoms</p>
+      </div>
+      <button class="b911" data-go="call911">Call 911</button>
+    </div>
+  </section>
+
+  <!-- QUESTION 1 -->
+  <section class="screen" id="q1" aria-label="Question 1">
+    <div class="c" style="min-height:1067px">
+      <button class="back" data-back aria-label="Back"><img src="assets/back.svg" alt=""></button>
+      <div class="prog"><p> 9 questions remaining</p><div class="bar"><span style="width:44px"></span></div></div>
+      <p class="q" style="left:197.5px;top:132px">1. Where are you injured?</p>
+      <div class="grid" id="parts"></div>
+    </div>
+  </section>
+
+  <!-- QUESTION 2 -->
+  <section class="screen" id="q2" aria-label="Question 2">
+    <div class="c">
+      <button class="back" data-back aria-label="Back"><img src="assets/back.svg" alt=""></button>
+      <div class="prog"><p> 8 questions remaining</p><div class="bar"><span style="width:66px"></span></div></div>
+      <p class="q" style="left:194.5px;top:143px">2. Are you bleeding?</p>
+      <div class="abs" style="left:65px;top:221px;width:259px;display:flex;flex-direction:column;gap:71px">
+        <button class="pill" data-go="q3" style="height:45px">Yes, heavy bleeding</button>
+        <button class="pill" data-go="q3" style="height:45px">Yes, light bleeding</button>
+        <button class="pill" data-go="q3" style="height:45px">No</button>
+      </div>
+      <button class="pill abs" data-back style="left:40px;top:747px;width:142px;height:45px">Back</button>
+    </div>
+  </section>
+
+  <!-- QUESTION 3: PAIN -->
+  <section class="screen" id="q3" aria-label="Question 3">
+    <div class="c">
+      <button class="back" data-back aria-label="Back"><img src="assets/back.svg" alt=""></button>
+      <div class="prog"><p> 7 questions remaining</p><div class="bar"><span style="width:88px"></span></div></div>
+      <p class="q" style="left:194.5px;top:143px">2. How severe is the pain?</p>
+      <div class="pain" id="pain"></div>
+      <button class="pill abs" data-back style="left:40px;top:747px;width:142px;height:45px">Back</button>
+    </div>
+  </section>
+
+  <!-- DIAGNOSIS -->
+  <section class="screen" id="diagnosis" aria-label="Diagnosis">
+    <div class="c" style="min-height:868px">
+      <button class="back" data-back aria-label="Back"><img src="assets/back.svg" alt=""></button>
+      <p class="abs" style="left:40px;top:70px;width:314px;font-weight:600;font-size:20px;line-height:25px;text-align:center">Your Diagnosis is</p>
+      <p class="abs" style="left:40px;top:99px;width:314px;font-weight:900;font-size:36px;line-height:60px;text-align:center">Bug Bite</p>
+      <div class="abs card" style="left:48px;top:175px;width:297px;height:297px"></div>
+      <img class="abs" src="assets/bugbite-diagnosis.svg" alt="Arm with bug bites" style="left:120px;top:191px;width:136px;height:275px">
+      <div class="abs body16" style="left:27px;top:497px;width:342px">
+        <p>a small wound, welt, or irritation on the skin caused by an insect or arachnid piercing the skin to feed or defend itself</p>
+        <p style="margin-top:20px">Common types of bites include mosquitos, bed bugs, fleas and ticks.</p>
+      </div>
+      <button class="pill abs" data-go="bugbites" style="left:85px;top:659px;width:222px;height:45px">Treatment</button>
+      <button class="pill abs" data-go="home" style="left:85px;top:735px;width:222px;height:45px">Home</button>
+    </div>
+  </section>
+
+  <!-- TREATMENT -->
+  <section class="screen" id="treatment" aria-label="Treatment">
+    <div class="c" style="min-height:1390px" id="tcont">
+      <button class="back" data-back aria-label="Back"><img src="assets/back.svg" alt=""></button>
+      <p class="h1" style="left:9px">Treatment</p>
+      <input class="search" id="search" type="search" placeholder="Search.." aria-label="Search treatments" autocomplete="off">
+      <div class="tgrid" id="tgrid"></div>
+    </div>
+  </section>
+
+  <!-- BUG BITES -->
+  <section class="screen" id="bugbites" aria-label="Bug Bites">
+    <div class="c" style="min-height:1930px">
+      <button class="back" data-back aria-label="Back"><img src="assets/back.svg" alt=""></button>
+      <p class="h1" style="left:7px">Bug Bites</p>
+      <div class="abs body16" style="left:24px;top:132px;width:342px">
+        <p>A small wound, welt, or irritation on the skin caused by an insect or arachnid piercing the skin to feed or defend itself.</p>
+        <p style="margin-top:40px">They can range in severity from mild annoyances to life-threatening emergencies. How a bite or sting affects you depends on <span style="letter-spacing:-.8px">the species of bu</span>g and your immune system’s response. </p>
+        <p style="margin-top:40px">Most bites and stings are minor and treatable at home. But some can cause your immune system to overreact, leading to symptoms like hives, trouble breathing or muscle spasms.</p>
+      </div>
+      <div class="abs" style="left:35px;top:495px;width:320px">
+        <div class="il" style="margin-top:0"><div class="card"></div><img src="assets/bugbite2.svg" alt="Arm with bug bites" style="position:absolute;left:55px;top:12px;width:125px;height:256px"></div>
+        <ol class="steps s10 body16" style="margin-top:34px;height:129px">
+          <li>Move to a safe area to avoid more bites or stings</li>
+          <li>Remove any stingers.</li>
+          <li>Gently wash the area with soap and water.</li>
+        </ol>
+        <div class="il" style="margin-top:22px"><div class="card"></div><img src="assets/handwash.svg" alt="Hands being washed with soap" style="position:absolute;left:14.5px;top:15.5px;width:243px;height:243px"></div>
+        <ol class="steps s10 body16" start="4" style="margin-top:45px;height:296px">
+          <li>Apply a cloth dampened with cold water or filled with ice to affected area. Keep it on for 10 to 20 minutes. </li>
+          <li>If the injury is on an arm or leg, raise it.</li>
+          <li>Apply calamine lotion, baking soda paste, or 0.5% or 1% hydrocortisone cream to the affected skin. Do this several times a day until your symptoms go away.</li>
+          <li>Take an anti-itch medicine by mouth to reduce itching (Allegra, Claritin, Zyrtec)</li>
+        </ol>
+        <div class="il" style="margin-top:32px"><div class="card"></div><div id="lor" style="position:absolute;left:43px;top:24.18px;width:177px;height:225.65px"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal" id="callModal" role="dialog" aria-modal="true" aria-labelledby="callTitle">
+    <div class="box">
+      <h2 id="callTitle">Calling 911…</h2>
+      <p class="timer" id="timer">0:00</p>
+      <p>This is a prototype, so no real call is placed. In a real emergency, dial 911 from your phone.</p>
+      <button class="pill" id="endCall" style="width:100%;height:50px;background:var(--pink);color:var(--page)">End call</button>
+    </div>
+  </div>
+</div></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const parts = ['Arm','Back','Chest','Ears','Eyes','Foot','Hand','Head','Leg','Mouth','Neck','Nose','Shoulder','Stomach'];
+$('#parts').innerHTML = parts.map(p => `<button class="sq" data-go="q2">${p}</button>`).join('');
+
+const pains = [['pain0',77,77,'No Pain'],['pain1',77,76,'Mild Pain'],['pain2',77,76,'Moderate Pain'],['pain3',76,75,'Severe Pain'],['pain4',76,77,'Very Severe Pain'],['pain5',77,77,'Worst Possible Pain']];
+$('#pain').innerHTML = pains.map(([f,w,h,l]) => `<button data-go="diagnosis"><img src="assets/${f}.svg" alt="" width="${w}" height="${h}">${l}</button>`).join('');
+
+// treatment cards: label, image html (positioned relative to card), link
+const T = [
+  ['Bites & Stings','<img src="assets/bugbite1.svg" alt="" style="left:38.5px;top:13px;width:68px;height:138px">','bugbites'],
+  ['Burns','<img src="assets/burn.svg" alt="" style="left:4px;top:39px;width:140px;height:95px">'],
+  ['Choking','<img src="assets/choking.svg" alt="" style="left:.5px;top:-8px;width:160px;height:160px">'],
+  ['Cuts','<img src="assets/cut.svg" alt="" style="left:12.5px;top:12px;width:123px;height:139px">'],
+  ['Fevers','<div class="ia" style="left:.5px;top:-5px;width:156px;height:156px;overflow:hidden"><img src="assets/fever.svg" alt="" style="left:21.09px;top:17.8px;width:107.706px;height:138.561px"></div>'],
+  ['Head Trauma','<img src="assets/headtrauma.svg" alt="" style="left:1.5px;top:-3px;width:157px;height:157px">'],
+  ['Migraines','<img src="assets/migraine.svg" alt="" style="left:-5.53px;top:-10.03px;width:172.606px;height:172.606px;rotate:4.12deg">'],
+  ['Nosebleeds','<img src="assets/nose.svg" alt="" style="left:29.5px;top:27px;width:98px;height:117px">'],
+  ['Sprains','<img src="assets/sprain.svg" alt="" style="left:.5px;top:6px;width:156px;height:156px">'],
+];
+const renderT = q => {
+  const list = T.filter(([l]) => l.toLowerCase().includes(q.trim().toLowerCase()));
+  $('#tgrid').innerHTML = list.length ? list.map(([l,img,go]) =>
+    `<button class="tc" ${go ? `data-go="${go}"` : `data-toast="${l.replace('&','&amp;')} isn't designed yet"`} aria-label="${l.replace('&','&amp;')}"><div class="card"></div>${img}<div class="t">${l.replace('&','&amp;')}</div></button>`).join('')
+    : '<p class="empty">No treatments match your search</p>';
+};
+renderT('');
+$('#search').addEventListener('input', e => renderT(e.target.value));
+
+// loratadine box illustration: [file, left, top, w, h]
+const L = [['f0aa9',0,45.99,140.354,179.655],['4579d',6.63,54.31,124.994,162.517],['98a1a',18.75,88.15,105.581,38.665],['7270d',24.99,127.78,92.368,7.87],['3a5bb',14.18,205.7,110.222,7.509],['edb59',54.81,148.93,69.177,44.615],
+ ['c925d',87.08,0,7.362,56.756],['603b1',69.52,0,8.614,56.756],['701b5',102.92,0,6.703,56.756],['64da7',95.08,0,7.201,56.756],['cf59f',60.85,0,8.031,56.756],['c8e4c',37.68,0,7.358,56.756],['fe1fe',29.36,0,7.685,56.756],['477cf',45.67,0,7.201,56.756],['50b8e',53.51,0,6.708,56.756],['ab20f',78.77,0,7.685,56.756],['b20ed',20.11,0,8.614,56.756],['6b0ca',11.53,0,7.945,56.756],['dd170',110.26,0,7.737,56.756],['3ccaa',118.62,0,7.87,56.756],
+ ['8cbe3',19.16],['79e78',19.64],['ac2a8',28.41],['d73ec',28.89],['348c5',37.21],['90186',36.73],['8cbe3',44.72],['79e78',45.2],['348c5',53.03],['90186',52.56],['79e78',60.38],['e1f17',59.9],['79e78',69.04],['8cbe3',68.57],['79e78',78.29],['8cbe3',77.82],['90d62',86.61,0,.792],['2d34e',86.13,0,.792],['8cbe3',94.13],['79e78',94.61],['79e78',102.44],['8cbe3',101.97],['1bcd3',109.31],['3cd6d',109.78],['2d34e',117.67,0,.792],['90d62',118.15,0,.792]];
+$('#lor').innerHTML = L.map(([f,x,y=0,w=.787,h=56.756]) => `<img src="assets/lor-${f}.svg" alt="" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px">`).join('')
+  + `<div style="position:absolute;left:146.08px;top:190.44px;width:30.919px;height:30.924px;-webkit-mask:url(assets/lor-ca3bf.svg) 0 0/30.919px 30.919px no-repeat;mask:url(assets/lor-ca3bf.svg) 0 0/30.919px 30.919px no-repeat"><img src="assets/lor-8b5bd.svg" alt="" style="width:100%;height:100%;display:block"></div>`
+  + `<img src="assets/lor-b63ca.svg" alt="" style="position:absolute;left:148.96px;top:193.18px;width:25.619px;height:25.619px">`
+  + `<img src="assets/lor-87dca.svg" alt="" style="position:absolute;left:150.74px;top:194.87px;width:20.993px;height:7.026px">`;
+
+// navigation
+const parent = {home:'landing',call911:'home',tools:'home',epipens:'tools',diagnose:'home',q1:'diagnose',q2:'q1',q3:'q2',diagnosis:'q3',treatment:'home',bugbites:'treatment'};
+const ids = [...document.querySelectorAll('.screen')].map(s => s.id);
+let stack = [];
+const show = id => {
+  if (!ids.includes(id)) id = 'landing';
+  document.querySelectorAll('.screen').forEach(s => { s.classList.toggle('on', s.id === id); });
+  const s = document.getElementById(id); s.scrollTop = 0;
+  if (stack[stack.length - 1] !== id) stack.push(id);
+};
+const go = id => { if (location.hash.slice(1) === id) show(id); else location.hash = id; };
+const back = () => {
+  stack.pop();
+  const prev = stack.pop() || parent[location.hash.slice(1)] || 'home';
+  go(prev);
+};
+window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+
+let tt;
+const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); };
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-go],[data-back],[data-toast]');
+  if (!el) return;
+  if (el.dataset.toast) toast(el.dataset.toast);
+  else if (el.hasAttribute('data-back')) back();
+  else go(el.dataset.go);
+});
+
+// simulated 911 call — never dials
+let ti, sec = 0;
+$('#doCall').addEventListener('click', () => {
+  sec = 0; $('#timer').textContent = '0:00'; $('#callModal').classList.add('on'); $('#endCall').focus();
+  ti = setInterval(() => { sec++; $('#timer').textContent = `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`; }, 1000);
+});
+$('#endCall').addEventListener('click', () => { clearInterval(ti); $('#callModal').classList.remove('on'); go('home'); });
+
+// fit phone to window
+const fit = () => {
+  const vw = innerWidth, vh = innerHeight, small = vw <= 500;
+  document.body.classList.toggle('bare', small);
+  const pad = small ? 0 : 48;
+  const k = Math.min(1, (vw - pad) / 390, (vh - pad) / 844);
+  $('#stage').style.transform = `scale(${k})`;
+  $('#stage').style.margin = `${(844 * k - 844) / 2}px ${(390 * k - 390) / 2}px`;
+};
+const ro = new ResizeObserver(fit); ro.observe(document.body); fit();
+
+show(location.hash.slice(1) || 'landing');
+if (!location.hash || location.hash === '#landing') setTimeout(() => { if ($('#landing').classList.contains('on')) go('home'); }, 2200);
+}
+</script>
+</body>
+</html>

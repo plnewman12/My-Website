@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="Icon" d="M23.5 1.5L1.5 23.5M1.5 1.5L23.5 23.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint0_linear_0_119)"/>
+<defs>
+<linearGradient id="paint0_linear_0_119" x1="1.5" y1="12.5" x2="23.5" y2="12.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF5400"/>
+<stop offset="1" stop-color="#F7BA56"/>
+</linearGradient>
+</defs>
+</svg>

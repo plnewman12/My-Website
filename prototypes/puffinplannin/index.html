@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>puffinplannin Prototype</title>
+<meta name="claude:search" content="A clickable desktop prototype of puffinplannin, a kakeibo-style savings web app with a puffin mascot. Move between a dashboard with a goal gauge, accounts, a savings goal page, a money transfer form with validation, and weekly reports; create goals and move money between accounts. Dark charcoal panels with orange-to-gold gradient numbers and buttons. Works like an interactive personal finance or budgeting app mock-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, encouraging money coach — the user's own Figma design, built faithfully
+   IDEA: a puffin-guided savings planner (kakeibo) on the desktop
+   PICTURE: the app screens themselves at 1440px, scaled to the window
+   COLOUR and TYPE: black #171515, charcoal #262523, grey #5e5c58, light #d3cfc7, orange #ff5400 → gold #f7ba56; Karla
+   LAYOUT: fixed 1440-wide artboards like the Figma frames; a small prototype-states panel sits outside the app */
+:root{--blk:#171515;--dk:#262523;--gr:#5e5c58;--lt:#d3cfc7;--ow:#e6e5e1;--or:#ff5400;--gd:#f7ba56;--row:#333232;--hd:#373333;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--blk)}
+body{font-family:Karla,system-ui,sans-serif;color:var(--lt);overflow-x:hidden}
+#wrap{position:relative;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1440px;transform-origin:0 0}
+.scr{position:relative;width:1440px;background:var(--blk);overflow:hidden}
+.a{position:absolute}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gd);outline-offset:3px}
+.g{background:linear-gradient(90deg,var(--or),var(--gd));-webkit-background-clip:text;background-clip:text;color:transparent}
+.g64{background:linear-gradient(90deg,var(--or),var(--gd) 64.4%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:var(--gr);border-right:6px solid var(--lt);border-bottom:6px solid var(--lt);border-radius:26px}
+.pill{background:linear-gradient(90deg,var(--or),var(--gd));border-radius:112px;color:var(--ow);font-weight:700;display:flex;align-items:center;justify-content:center;transition:filter .15s,transform .1s}
+.pill:hover{filter:brightness(1.08)}.pill:active{transform:scale(.98)}
+.pill:disabled{opacity:.45;cursor:not-allowed;filter:none;transform:none}
+.more{font-style:italic;font-size:18px;color:var(--ow)}
+.more:hover,.lnk:hover{text-decoration:underline}
+.ico{display:inline-block;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+/* nav */
+.wnav{position:absolute;left:8px;top:1px;width:335px;height:1023px;background:var(--dk)}
+.wn{position:absolute;left:36px;width:282px;height:57px;border-radius:4px;background:var(--gr);color:var(--lt);font-weight:500;font-size:26px;display:flex;align-items:center;justify-content:center}
+.wn.on{background:var(--lt);color:var(--gr)}
+.wn:not(.on):hover,.inav-b .nb:not(.on):hover{filter:brightness(1.15)}
+.inav{position:absolute;left:-3px;top:1px;width:232px;background:var(--dk)}
+.inav-b .nb{position:absolute;left:18.5px;width:189px;height:57px;border-radius:4px;background:var(--gr);color:var(--lt);display:flex;align-items:center;justify-content:center}
+.inav-b .nb.on{background:var(--lt);color:var(--gr)}
+.inav-b .nb .ico{width:42px;height:42px}
+.word{font-weight:800;font-style:italic;line-height:34px;text-align:center;color:var(--or)}.word span{color:var(--gd)}
+/* tables */
+.tb{display:grid;font-size:22px}
+.tb>div{height:46px;padding:10px;display:flex;align-items:center;white-space:nowrap}
+.tb .h{font-weight:700}
+.tb small{font-size:18px}
+/* acct cards */
+.ac{z-index:2;height:131px;width:440px;display:flex;justify-content:space-between;cursor:pointer;transition:filter .15s}
+.ac:hover{filter:brightness(1.08)}
+.ac .nm{position:absolute;left:27px;top:22px;font-weight:700;font-size:26px}
+.ac .bk{position:absolute;left:27px;top:62px;font-size:18px;line-height:21px}
+.ac .bal{position:absolute;right:16px;top:34px;text-align:right}
+.ac .bal b{display:block;font-size:35px;line-height:41px}
+.ac .bal span{font-size:18px}
+/* transfer */
+.tf{position:absolute;width:460px}
+.tf .hd{height:46px;border-radius:26px 26px 0 0;background:linear-gradient(90deg,var(--or),var(--gd));display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 27px;color:var(--dk);font-weight:500;font-size:26px}
+.tf .hd span{font-size:20px}
+.tf .bd{background:var(--gr);border-right:6px solid var(--lt);border-bottom:6px solid var(--lt);border-radius:0 0 26px 26px;position:relative}
+.tf .sel{width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 34px 0 25px;height:100%;color:var(--lt)}
+.chev{width:41px;height:24px;flex:none;background:url(assets/chevron.svg) center/contain no-repeat;transition:transform .2s}
+.open .chev{transform:rotate(180deg)}
+.dd{position:absolute;left:0;right:6px;top:100%;margin-top:-4px;border-radius:0 0 26px 26px;overflow:hidden;z-index:20;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.dd button{display:flex;width:100%;justify-content:space-between;align-items:center;padding:10px 20px 10px 16px;min-height:64px;background:var(--row)}
+.dd button:nth-child(even){background:var(--gr)}
+.dd button:hover{filter:brightness(1.15)}
+.dd .o1{font-size:19px;font-weight:500;display:block}.dd .o2{font-size:13px;display:block;line-height:14px}
+.dd .ob{font-size:26px;font-weight:700}
+.amt{display:flex;align-items:center;justify-content:space-between;padding:10px 25px 4px 25px;font-weight:700;font-size:72px;line-height:84px}
+.amt input{font:inherit;color:var(--lt);background:none;border:0;text-align:right;width:640px;padding:0 38px 0 0}
+.amt input::placeholder{color:var(--lt)}
+.amt input:focus{outline:none}
+.err{color:var(--gd);font-weight:700;font-size:18px}
+.banner{position:absolute;border:1.5px solid var(--or);background:#3a1a0b;border-radius:12px;display:flex;align-items:center;gap:16px;padding:0 24px}
+.bang{width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,var(--gd),var(--or));color:var(--dk);font-weight:800;font-size:18px;display:grid;place-items:center;flex:none}
+.banner b{display:block;color:var(--gd);font-size:18px}.banner p{color:var(--gd);font-size:16px}
+.cal{position:absolute;right:6px;top:100%;margin-top:-4px;width:318px;background:var(--gr);border-right:6px solid var(--lt);border-bottom:6px solid var(--lt);border-radius:0 0 8px 8px;padding:12px 14px 14px;z-index:20;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.cal .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:15px}
+.cal .top button{color:var(--or);font-size:20px;width:28px;height:28px}
+.cal .grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:15px;row-gap:4px}
+.cal .wd{color:var(--or);font-size:12px;font-weight:700}
+.cal .d{height:36px;border-radius:4px}
+.cal .d:hover{background:rgba(255,255,255,.08)}
+.cal .d.x{opacity:.4}
+.cal .d.on{background:linear-gradient(180deg,var(--gd),var(--or));color:var(--ow);font-weight:700}
+/* forms */
+.lbl{font-size:24px;font-weight:500}
+.inp{width:560px;height:56px;border-radius:100px;background:var(--gr);border-right:6px solid var(--lt);border-bottom:6px solid var(--lt);display:flex;align-items:center;padding:0 22px 0 26px;font-size:19px;color:var(--lt)}
+.inp input{font:inherit;color:inherit;background:none;border:0;width:100%}
+.inp input:focus{outline:none}
+.inp:focus-within{box-shadow:0 0 0 2px var(--gd)}
+.tg{width:108px;height:60px;border-radius:100px;background:var(--lt);position:relative;color:var(--gr);font-size:18px;font-weight:500}
+.tg i{position:absolute;top:7px;width:46px;height:46px;border-radius:50%;background:var(--dk);transition:left .2s}
+.tg span{position:absolute;top:19px}
+.tg[aria-checked=true] i{left:55px;background:linear-gradient(90deg,var(--or),var(--gd))}
+.tg[aria-checked=true] span{left:16px}
+.tg[aria-checked=false] i{left:7px}
+.tg[aria-checked=false] span{right:16px}
+.chip{text-align:center;width:64px;height:60px;border-radius:50%;background:var(--lt);color:var(--gr);font-size:24px;font-weight:600}
+.chip.on{background:linear-gradient(180deg,var(--gd),var(--or));color:var(--ow)}
+/* skeleton */
+.loading .sk{color:transparent!important;-webkit-text-fill-color:transparent!important;background:#77746e!important;border-radius:999px;-webkit-background-clip:border-box!important;background-clip:border-box!important;animation:pulse 1.1s ease-in-out infinite}
+.loading .skh{visibility:hidden}
+@keyframes pulse{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.loading .sk{animation:none}}
+/* toast, modal, states panel (fixed, unscaled) */
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--lt);color:var(--dk);font-weight:600;font-size:16px;padding:12px 20px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:60;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.ov{position:absolute;inset:0;background:rgba(10,9,9,.62);z-index:40;display:grid;place-items:center}
+.mdl{width:596px;background:var(--gr);border-right:6px solid var(--lt);border-bottom:6px solid var(--lt);border-radius:26px;padding:34px 40px 36px}
+.mdl h2{font-size:32px;font-weight:700;margin-bottom:22px}
+.mdl p{font-size:18px;line-height:23px;margin-bottom:16px}
+#sp{position:fixed;right:14px;bottom:14px;z-index:70;font-size:14px}
+#sp>button{background:#2f2d2a;border:1px solid #4a4843;color:var(--lt);border-radius:999px;padding:9px 14px;font-weight:600}
+#sp .pn{position:absolute;right:0;bottom:46px;width:260px;background:#2f2d2a;border:1px solid #4a4843;border-radius:12px;padding:12px 14px;display:none;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+#sp.open .pn{display:block}
+#sp h4{font-size:12px;color:#a9a59d;font-weight:600;margin:10px 0 4px}
+#sp h4:first-child{margin-top:0}
+#sp label{display:flex;gap:8px;align-items:center;padding:3px 0;cursor:pointer}
+#sp p{font-size:12px;color:#a9a59d;margin-top:10px;line-height:16px}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="sp">
+  <button id="spBtn" aria-expanded="false">Prototype states</button>
+  <div class="pn" id="spPanel">
+    <h4>Dashboard</h4>
+    <label><input type="radio" name="dash" value="default" checked> Default</label>
+    <label><input type="radio" name="dash" value="good"> A good month</label>
+    <label><input type="radio" name="dash" value="bad"> A bad month</label>
+    <label><input type="radio" name="dash" value="empty"> First login, nothing in it yet</label>
+    <h4>Accounts</h4>
+    <label><input type="checkbox" id="stSync"> An account that failed to sync</label>
+    <h4>Goal</h4>
+    <label><input type="checkbox" id="stNoGoal"> No goals yet</label>
+    <h4>Transfer</h4>
+    <label><input type="checkbox" id="stFail"> Next transfer fails</label>
+    <h4>Everywhere</h4>
+    <label><input type="checkbox" id="stLoad"> Show loading when a screen opens</label>
+    <p>These switch the app between the states you designed. They aren't part of the app itself.</p>
+  </div>
+</div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = (n, sign) => { const s = Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); return (n < 0 ? '-' : sign && n > 0 ? '+' : '') + '$' + s; };
+const whole = n => '$' + Math.round(n).toLocaleString('en-US');
+const TODAY = new Date(2026, 10, 13);
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const ord = d => d + (d % 10 === 1 && d !== 11 ? 'st' : d % 10 === 2 && d !== 12 ? 'nd' : d % 10 === 3 && d !== 13 ? 'rd' : 'th');
+const longDate = d => `${MONTHS[d.getMonth()]} ${ord(d.getDate())}, ${d.getFullYear()}`;
+const md = d => `${d.getMonth()+1}/${d.getDate()}`;
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+// ---------- data ----------
+const S = {
+  accounts: [
+    {id:'chk', name:'Checking', bank:'Wells Fargo Banking', listLast4:'1050', last4:'0345', bal:3045.30, pending:10.00},
+    {id:'rent', name:'Savings (Rent)', bank:'Wells Fargo Banking', listLast4:'0956', last4:'0956', bal:5400.57, pending:0},
+    {id:'misc', name:'Savings (Misc.)', bank:'Wells Fargo Banking', listLast4:'0275', last4:'0275', bal:1345.99, pending:0},
+    {id:'cc', name:'Credit', bank:'Capital One', listLast4:'0876', last4:'0876', bal:-1461.43, pending:0, credit:true},
+  ],
+  goal: {name:'Nintendo Switch', target:500, saved:225, start:new Date(2026,9,5), end:new Date(2026,11,20), weekly:5, from:'chk', roundUp:false,
+    deposits:[['11/13',5],['11/13',8],['11/6',5],['11/6',7],['11/30',5],['11/30',5],['11/23',5]]},
+  pending: [['11/13','Walmart',22.67],['11/13','McDonalds',15.67],['11/12','Petsmart',27.32],['11/12','7-11',36.24],['11/11','Costco',15.23]],
+  recent: [['11/8','Subway',8.93],['11/7','Target',21.49],['11/5','Netflix',19.99],['11/5','Office Depot',34.23],['11/1','Rent',2950.00]],
+  chkPending: [['11/13','Walmart',-22.67],['11/13','McDonalds',-15.67]],
+  chkPosted: [['11/13','Goal Deposit',-5.00],['11/12','Petsmart',-27.32],['11/12','7-11',-36.24],['11/11','Costco',-15.23],['11/8','Subway',-8.93],['11/7','Income',760.96],['11/5','Netflix',-19.99]],
+  noGoal: false, dash: 'default', syncFail: false, failNext: false, showLoading: false,
+  expanded: null, alertClosed: false,
+};
+const acct = id => S.accounts.find(a => a.id === id);
+const avail = a => a.bal - (a.pending || 0);
+
+// ---------- shared pieces ----------
+const NAV = [['dashboard','Dashboard','home'],['goals','Goals','goals'],['accounts','Accounts','accounts'],['transfer','Transfer','transfer'],['reports','Reports','reports'],['settings','Settings','settings']];
+const wideNav = cur => `<div class="wnav"></div>
+  <img class="a" src="assets/pin-logo.svg" alt="puffinplannin logo" style="left:47px;top:0;width:257.51px;height:243.95px">
+  <p class="a word" style="left:76px;top:256px;width:200px;font-size:30px">puffin<span>plannin</span></p>
+  ${NAV.map(([id,l],i) => `<button class="wn ${cur===id?'on':''}" data-go="${id}" style="top:${373+i*95}px" ${cur===id?'aria-current="page"':''}>${l}</button>`).join('')}`;
+const iconNav = (cur, h) => `<div class="inav" style="height:${h-1}px"></div>
+  <img class="a" src="assets/pin-logo.svg" alt="puffinplannin logo" style="left:19.65px;top:12px;width:182.7px;height:173px;object-fit:contain">
+  <p class="a word" style="left:13.5px;top:202px;width:203px;font-size:26px">puffin<span>plannin</span></p>
+  <div class="inav-b">${NAV.map(([id,l,ic],i) => `<button class="a nb ${cur===id?'on':''}" data-go="${id}" aria-label="${l}" title="${l}" style="top:${302+i*95}px"><span class="ico" style="--m:url(assets/nav-${ic}.svg)"></span></button>`).join('')}</div>`;
+const table = (rows, cols, opt = {}) => {
+  const n = rows.length, alt = opt.startLight ? ['#5e5c58','#333232'] : ['#333232','#5e5c58'];
+  let cells = '';
+  rows.forEach((r, i) => r.forEach((c, j) => {
+    const rad = [i===0&&j===0?'26px':0, i===0&&j===cols.length-1?'26px':0, i===n-1&&j===cols.length-1?'26px':0, i===n-1&&j===0?'26px':0].join(' ');
+    const bg = opt.head && i === 0 ? '#373333' : alt[i % 2];
+    cells += `<div class="${opt.head&&i===0?'h':''} ${opt.sk?'':''}" style="background:${bg};border-radius:${opt.square?0:rad};${opt.right&&j===cols.length-1?'justify-content:flex-end;padding-right:22px':''}"><span class="sk">${c}</span></div>`;
+  }));
+  return `<div class="tb" style="grid-template-columns:${cols.map(c=>c+'px').join(' ')}">${cells}</div>`;
+};
+const gauge = (frac, w = 605, h = 355.053) => {
+  const t = Math.PI * Math.max(0, Math.min(1, frac));
+  const x = 302.5 - 267.5 * Math.cos(t), y = 320.05 - 285.05 * Math.sin(t);
+  return `<svg width="${w}" height="${h}" viewBox="0 0 605 355.053" fill="none" aria-hidden="true">
+    <defs><linearGradient id="gg" x1="0" y1="36" x2="0" y2="320" gradientUnits="userSpaceOnUse"><stop stop-color="#F7BA56"/><stop offset="1" stop-color="#FF5400"/></linearGradient></defs>
+    <path d="M35 320.052C35 162.622 154.764 35 302.5 35C450.236 35 570 162.622 570 320.052" stroke-width="70" stroke-linecap="square" stroke="#262523"/>
+    ${frac > 0 ? `<path d="M35 355.05L35 320.05A267.5 285.05 0 0 1 ${x.toFixed(2)} ${y.toFixed(2)}" stroke-width="70" stroke="url(#gg)"/>` : ''}</svg>`;
+};
+const banner = (x, y, w, title, body, action) => `<div class="banner" style="left:${x}px;top:${y}px;width:${w}px;height:74px" role="alert">
+  <span class="bang">!</span><div style="flex:1"><b>${title}</b><p>${body}</p></div>${action}</div>`;
+const daysLeft = () => Math.round((S.goal.end - TODAY) / 864e5);
+
+// ---------- screens ----------
+const R = {};
+
+R.dashboard = () => {
+  const d = S.dash, g = S.goal, alt = d === 'good' || d === 'bad';
+  const off = alt && !S.alertClosed ? 88 : 0;
+  const bals = alt ? [612.44, 5400.57, 845.99, -2108.67] : S.accounts.map(a => a.bal);
+  const pend = alt ? [...S.pending.slice(0,4), ['11/11','Overdraft Fee',35.00]] : S.pending;
+  const rec = alt ? [['11/8','Subway',8.93],['11/7','Late Fee – Capital One',39.00],['11/5','Netflix',19.99],['11/5','Car Repair – Midas',486.20],['11/1','Rent',2950.00]] : S.recent.slice(0,5);
+  const tRows = rs => rs.map(r => [r[0], esc(r[1]), money(r[2])]);
+  const empty = d === 'empty';
+  const noGoal = empty || S.noGoal;
+  let h = `<div class="scr" style="height:${1024+off}px">${wideNav('dashboard')}
+    <div class="a" style="left:343px;top:0;width:1098px;height:145px;background:var(--dk)"></div>
+    <p class="a g" style="left:410px;top:24px;font-weight:800;font-size:72px;line-height:84px">Hi Arthur!</p>
+    <p class="a sk" style="left:416px;top:98px;font-weight:500;font-size:26px">${longDate(TODAY)}</p>`;
+  if (off) h += `<div class="banner" style="left:384px;top:176px;width:1017px;height:74px" role="status"><span class="bang">!</span><div style="flex:1"><b>${d==='good'?'Good Job!':'Watch Out!'}</b><p>${d==='good'?"You’re $25.67 under your usual spending this month":"You’re $134.55 over your usual spending this month"}</p></div><button data-act="closeAlert" aria-label="Dismiss" style="width:40px;height:40px;display:grid;place-items:center"><img src="assets/close.svg" alt="" width="25" height="25"></button></div>`;
+  const T = off;
+  // goal card
+  h += `<div class="a card" style="left:393px;top:${196+T}px;width:827px;height:468px;${noGoal?'':'cursor:pointer'}" ${noGoal?'':'data-go="goals" role="link" aria-label="Open goal"'}>
+    <p class="a sk" style="left:16px;top:21px;width:251px;text-align:center;font-weight:700;font-size:28px">${noGoal?'No goal yet':esc(g.name)}</p>
+    <div class="a skh" style="left:111px;top:40px">${gauge(noGoal?0:g.saved/g.target)}</div>`;
+  if (noGoal) h += `<p class="a" style="left:248px;top:200px;width:349px;text-align:center;font-weight:800;font-size:90px;line-height:100px;color:#8f8c85">$0</p>
+    <p class="a" style="left:173px;top:302px;width:500px;text-align:center;font-size:26px;font-weight:500">What are you saving for?</p>
+    <button class="a pill" data-go="goal-new" style="left:244px;top:366px;width:335px;height:65px;font-size:28px">Create a Goal</button>
+    <p class="a" style="left:33px;top:418px;font-size:18px">Pick something that matters. We’ll build a weekly plan to get you there.</p>`;
+  else h += `<div class="a" style="left:248px;top:213px;width:349px;text-align:center;font-weight:800"><p class="g sk" style="font-size:110px;line-height:129px;display:inline-block">${whole(g.saved)}</p><p class="sk" style="font-weight:600;font-size:50px;line-height:58px">of ${whole(g.target)}</p></div>
+    <p class="a sk" style="left:33px;top:420px;font-size:18px;color:var(--ow)">${daysLeft()} days remaining</p>
+    <span class="a more" style="right:44px;top:427px">See More...</span>`;
+  h += `</div>`;
+  // account tiles
+  if (empty) {
+    h += `<button class="a card" data-toast="Linking an account isn't designed yet" style="left:1262px;top:${193+T}px;width:162px;height:104px;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600"><img src="assets/add.svg" alt="" width="40" height="40">Link an account</button>`;
+    for (let i = 1; i < 4; i++) h += `<div class="a" style="left:1262px;top:${193+T+i*122}px;width:162px;height:104px;border:2px dashed #6a6863;border-radius:24px"></div>`;
+  } else S.accounts.forEach((a, i) => {
+    h += `<button class="a card" data-go="${a.id==='chk'?'account-chk':'accounts'}" style="left:1251px;top:${193+T+i*122}px;width:162px;height:104px;border-radius:30px;text-align:center">
+      <span class="sk" style="display:block;font-weight:600;font-size:16px;margin-top:3px">${a.name}</span><span class="g64 sk" style="display:inline-block;font-weight:700;font-size:26px;margin-top:12px">${S.syncFail&&a.id==='misc'?'—':money(bals[i])}</span></button>`;
+  });
+  h += `<p class="a" style="left:391px;top:${685+T}px;width:307px;text-align:center;font-weight:700;font-size:28px">Pending Transactions</p>
+    <p class="a" style="left:927px;top:${689+T}px;width:307px;text-align:center;font-weight:700;font-size:28px">Recent Transactions</p>`;
+  if (empty) {
+    h += `<div class="a card" style="left:393px;top:${732+T}px;width:467px;height:229px;display:grid;place-content:center;text-align:center;padding:0 40px"><b style="font-size:20px">No pending transactions</b><p style="font-size:16px;margin-top:6px">Link an account and new purchases will show up here.</p></div>
+      <div class="a card" style="left:926px;top:${732+T}px;width:467px;height:229px;display:grid;place-content:center;text-align:center;padding:0 40px"><b style="font-size:20px">No transactions yet</b><p style="font-size:16px;margin-top:6px">Your spending will appear here once your bank is connected.</p></div>`;
+  } else {
+    h += `<div class="a" style="left:393px;top:${732+T}px">${table(tRows(pend),[99,248,120])}</div>
+      <div class="a" style="left:926px;top:${732+T}px">${table(tRows(rec),[99,248,120])}</div>
+      <button class="a more" data-go="account-chk" style="left:630px;top:${965+T}px;width:213px;text-align:right">See More...</button>
+      <button class="a more" data-go="account-chk" style="left:1173px;top:${967+T}px;width:213px;text-align:right">See More...</button>`;
+  }
+  return h + `</div>`;
+};
+
+const acctCard = (a, x, y) => {
+  const fail = S.syncFail && a.id === 'misc';
+  return `<div class="a card ac" style="left:${x}px;top:${y}px" role="button" tabindex="0" data-act="acct" data-id="${a.id}" aria-expanded="${S.expanded===a.id}">
+    <span class="nm sk">${a.name}</span><span class="bk sk">${a.bank}<br>...${a.listLast4}</span>
+    <span class="bal">${fail?`<b style="color:var(--gd);font-size:28px">Couldn’t sync</b><span>Last synced Nov 10</span>`:`<b class="g64 sk">${money(a.bal)}</b><span class="sk">Current Balance</span>`}</span></div>`;
+};
+R.accounts = () => {
+  const sy = S.syncFail ? 70 : 0, H = S.expanded ? 1226 + sy : S.syncFail ? 1100 : 1024;
+  let h = `<div class="scr" style="height:${H}px">${iconNav('accounts', H)}
+    <p class="a g" style="left:300px;top:49px;font-weight:700;font-size:70px;line-height:82px">Accounts</p>
+    <button class="a" data-toast="Linking a new account isn't designed yet" aria-label="Add account" style="left:1262px;top:62px"><img src="assets/add.svg" alt="" width="48" height="48"></button>
+    <button class="a" data-toast="Editing accounts isn't designed yet" aria-label="Edit accounts" style="left:1310px;top:61px"><img src="assets/edit.svg" alt="" width="50" height="50"></button>`;
+  if (S.syncFail) h += banner(289, 135, 1083, 'One of your accounts hasn’t synced', 'Savings (Misc.) hasn’t synced with Wells Fargo since Nov 10th, so its balance may be out of date', `<button class="pill" data-act="reconnect" style="width:162px;height:40px;font-size:20px">Reconnect</button>`);
+  let y = 183 + sy;
+  S.accounts.forEach(a => {
+    const ex = S.expanded === a.id;
+    h += acctCard(a, S.expanded ? 301 : 284, y);
+    if (ex) {
+      const rows = S.chkPosted.filter(r => r[1] !== 'Goal Deposit' && r[1] !== 'Income').concat([['11/1','Rent',-2950]]).slice(0,5).map(r => [r[0], esc(r[1]), money(r[2])]);
+      h += `<div class="a" style="left:301px;top:${y+120}px;z-index:-0">${table(rows,[99,200,141],{square:false})}</div>
+        <button class="a more" data-go="account-chk" style="left:510px;top:${y+386}px;width:213px;text-align:right">See More...</button>`;
+      y += 452;
+    } else y += 205;
+  });
+  const R0 = 185 + sy;
+  h += `<div class="a card" style="left:778px;top:${R0}px;width:280px;height:254px;border-radius:30px;text-align:center;padding-top:28px"><img class="skh" src="assets/income.svg" alt="" width="48" height="59"><p style="font-weight:700;font-size:28px;margin-top:12px">Monthly Income</p><p class="g sk" style="display:inline-block;font-weight:700;font-size:48px;margin-top:18px">$3,043.85</p></div>
+    <div class="a card" style="left:1093px;top:${R0}px;width:280px;height:254px;border-radius:30px;text-align:center;padding-top:28px"><img class="skh" src="assets/expense.svg" alt="" width="48" height="58"><p style="font-weight:700;font-size:28px;margin-top:13px">Monthly Expenses</p><p class="g sk" style="display:inline-block;font-weight:700;font-size:48px;margin-top:18px">-$1,569.23</p></div>
+    <div class="a card" style="left:787px;top:${R0+334}px;width:576px;height:411px">
+      <p style="font-weight:700;font-size:28px;padding:24px 8px 8px 28px">Top Spending Categories This Month</p>
+      <div style="display:flex;gap:19px;align-items:flex-end;height:337px;padding:0 30px">
+      ${[['Home',249],['Car',187],['Food',163],['Health',91]].map(([l,v]) => `<div style="width:113px;text-align:center"><p style="font-size:28px;padding-bottom:8px">${l}</p><div class="skh" style="height:${v}px;width:81px;margin:8px auto 8px;border-radius:15px 15px 0 0;background:linear-gradient(0deg,#ff5400,#f7ba56)"></div></div>`).join('')}
+      </div></div>`;
+  return h + `</div>`;
+};
+
+R['account-chk'] = () => {
+  const a = acct('chk'), g = S.goal;
+  const pend = S.chkPending.map(r => [r[0], `${esc(r[1])} <i style="font-size:13px;margin-left:10px">Pending</i>`, money(r[2])]);
+  const post = S.chkPosted.slice(0,7).map(r => [r[0], esc(r[1]), money(r[2], true)]);
+  let h = `<div class="scr" style="height:1118px">${iconNav('accounts',1118)}
+    <button class="a lnk" data-go="accounts" style="left:290px;top:33px;font-size:20px;display:flex;align-items:center;gap:6px"><img src="assets/back.svg" alt="" width="22" height="22">Accounts</button>
+    <p class="a g" style="left:290px;top:62px;font-weight:700;font-size:64px;line-height:75px">Checking</p>
+    <p class="a sk" style="left:598px;top:100px;font-size:22px">${a.bank} ...${a.last4}</p>
+    <button class="a" data-toast="Editing an account isn't designed yet" aria-label="Edit account" style="left:1354px;top:80px"><img src="assets/edit-sm.svg" alt="" width="34" height="34"></button>
+    <div class="a card" style="left:281px;top:172px;width:506px;height:224px;padding:24px 28px">
+      <p style="font-size:22px">Current Balance</p><p class="g sk" style="display:inline-block;font-weight:800;font-size:72px;line-height:84px;margin-top:20px">${money(a.bal)}</p>
+      <p class="sk" style="font-size:18px;margin-top:16px">${money(avail(a))} available · ${money(a.pending)} pending</p></div>
+    <div class="a card" style="left:827px;top:172px;width:230px;height:224px;padding:18px 26px">
+      <p style="font-weight:700;font-size:24px">This month</p><p style="font-size:18px;margin-top:10px">Money in</p><p class="g sk" style="display:inline-block;font-weight:700;font-size:30px">+$1,521.92</p>
+      <p style="font-size:18px;margin-top:10px">Money out</p><p class="sk" style="font-weight:700;font-size:30px">-$1,309.52</p></div>
+    <div class="a card" style="left:1097px;top:172px;width:298px;height:224px;padding:18px 26px">
+      <p style="font-weight:700;font-size:24px;line-height:28px">This Account Funds Your Nintendo Goal!</p>
+      <p class="sk" style="font-size:18px;line-height:22px;margin-top:14px">${g.weekly?`Checking sends ${whole(g.weekly).replace('.00','')}/week plus round-ups to your Nintendo Switch goal.`:'Weekly deposits are stopped. Round-ups still go to your Nintendo Switch goal.'}</p>
+      <button class="a lnk" data-act="manage" style="right:18px;bottom:10px;font-style:italic;font-size:16px">Manage deposits</button></div>
+    <p class="a" style="left:294px;top:448px;font-weight:700;font-size:32px">Transactions</p>
+    <p class="a" style="left:294px;top:503px;font-size:22px">Pending Transactions</p>
+    <div class="a" style="left:295px;top:543px">${pend.length?table(pend,[88,280,127],{right:true}):'<p style="font-size:18px;padding:10px 0">Nothing pending.</p>'}</div>
+    <p class="a" style="left:294px;top:${pend.length?655:600}px;font-size:22px">Posted Transactions</p>
+    <div class="a" style="left:295px;top:${pend.length?695:640}px">${table(post,[88,280,127],{right:true})}</div>
+    <span class="a more" style="left:715px;top:${pend.length?1027:972}px">See More...</span>
+    <div class="a card" style="left:827px;top:434px;width:565px;height:223px;padding:20px 26px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><p style="font-weight:700;font-size:24px">Last 30 days</p><p style="font-weight:700;font-size:17px;color:var(--gd)">+$212.40 vs. Oct</p></div>
+      <img class="skh" src="assets/sparkline.svg" alt="Balance over the last 30 days, ending higher than October" width="504" height="110" style="display:block;margin-top:12px">
+      <div style="display:flex;justify-content:space-between;font-size:13px;width:504px;margin-top:6px"><span>Oct 14</span><span>Oct 28</span><span>Nov 13</span></div></div>
+    <img class="a" src="assets/pin-yay.svg" alt="" style="left:999px;top:679px;width:205px;height:195px;object-fit:contain">
+    <button class="a pill" data-act="transferFrom" style="left:939px;top:900px;width:335px;height:63px;font-size:28px">Transfer</button>
+    <button class="a pill" data-act="confirmTx" style="left:942px;top:994px;width:335px;height:63px;font-size:28px" ${pend.length?'':'disabled'}>Confirm Transactions</button>`;
+  return h + `</div>`;
+};
+
+R.goals = () => {
+  if (S.noGoal) return R.nogoals();
+  const g = S.goal, frac = Math.min(1, g.saved / g.target);
+  const dep = g.deposits.slice(0, 7).map(r => [r[0], money(r[1])]);
+  let h = `<div class="scr" style="height:1024px">${iconNav('goals',1024)}
+    <div class="a" style="left:274px;top:33px;display:flex;gap:26px;align-items:flex-end">
+      <p class="g sk" style="font-weight:700;font-size:64px;line-height:75px;padding:0 8px">${whole(g.target)} Goal</p>
+      <p class="sk" style="font-weight:700;font-size:28px;padding:8px">${esc(g.name)}</p>
+      <p class="sk" style="font-size:22px;padding:8px;width:179px;text-align:right">${MONTHS[g.end.getMonth()]} ${ord(g.end.getDate())}</p></div>
+    <button class="a" data-act="editGoal" aria-label="Edit goal" style="left:1346px;top:46px"><img src="assets/edit-sm.svg" alt="" width="34" height="34"></button>
+    <div class="a" style="left:289px;top:135px;width:1107px;height:57px;background:var(--gr);border-bottom:6px solid var(--lt);border-radius:100px" role="progressbar" aria-valuemin="0" aria-valuemax="${g.target}" aria-valuenow="${g.saved}" aria-label="Goal progress">
+      <div class="skh" style="position:absolute;left:13px;top:10px;height:33px;width:${Math.max(33, 1075*frac)}px;border-radius:100px;background:linear-gradient(90deg,#ff5400,#f7ba56);transition:width .6s;${g.saved?'':'opacity:0'}"></div></div>
+    <div class="a card" style="left:284px;top:229px;width:701px;height:360px"></div>
+    <p class="a" style="left:313px;top:231px;font-weight:700;font-size:32px">Savings</p>
+    ${[500,450,400,350,300,250,200,150,100,50].map((v,i) => `<p class="a" style="left:310px;top:${276+i*30.6}px;font-size:18px">${v}</p>`).join('')}
+    ${g.saved ? `<img class="a skh" src="assets/savings-curve.svg" alt="" style="left:384px;top:433px;width:302.56px;height:150.66px">
+    <p class="a sk" style="left:697px;top:394px;width:78px;text-align:center;font-weight:700;font-size:30px;color:var(--gd)">${whole(g.saved)}</p>` : `<p class="a" style="left:420px;top:400px;font-size:22px">Your first deposit will show up here.</p>`}
+    <p class="a" style="left:841px;top:240px;width:78px;text-align:center;font-weight:700;font-size:30px;color:var(--gd)">${whole(g.target)}</p>
+    <img class="a" src="assets/star.svg" alt="" style="left:926.7px;top:246.3px;width:20.5px;height:19.6px">
+    <div class="a" style="left:1031px;top:${220 + (341 - 46*Math.max(1,dep.length))/2}px">${dep.length?table(dep,[99,250]):'<p style="font-size:20px;width:366px;text-align:center">No deposits yet</p>'}</div>
+    <button class="a more" data-go="reports" style="left:1157px;top:558px;width:213px;text-align:right">See More...</button>
+    <div class="a card" style="left:287px;top:623px;width:576px;height:369px">
+      <p style="font-weight:700;font-size:28px;padding:24px 8px 8px 28px;margin-bottom:-31px">Weekly Spending</p>
+      <div style="display:flex;gap:19px;align-items:flex-end;height:337px;padding:0 30px">
+      ${[['10/18-10/24',212,77],['10/25-10/31',249,83],['11/2-11/7',203,83],['11/8-11/14',149,81]].map(([l,v,w]) => `<div style="width:113px;text-align:center"><p style="font-size:20px;white-space:nowrap">${l}</p><div class="skh" style="height:${v}px;width:${w}px;margin:16px auto 8px;border-radius:15px 15px 0 0;background:linear-gradient(0deg,#ff5400,#f7ba56)"></div></div>`).join('')}
+      </div></div>
+    <p class="a sk" style="left:898px;top:639px;width:500px;font-weight:700;font-size:30px">You put $8.00 toward your savings this week through rounding up!</p>
+    <p class="a sk" style="left:898px;top:721px;width:407px;font-size:22px">You spent $257.04 this week which is down by $56.70 from last week</p>
+    <img class="a" src="assets/pin-pleased.svg" alt="" style="left:1185px;top:778px;width:224px;height:213px">`;
+  return h + `</div>`;
+};
+
+R.nogoals = () => `<div class="scr" style="height:1024px">${iconNav('goals',1024)}
+  <p class="a g" style="left:285px;top:45px;font-weight:700;font-size:64px;line-height:75px">No Goals Yet</p>
+  <button class="a" data-go="goal-new" aria-label="New goal" style="left:1350px;top:56px"><img src="assets/add.svg" alt="" width="48" height="48"></button>
+  <p class="a" style="left:283px;top:204px;font-weight:700;font-size:36px">Small deposits add up.</p>
+  <p class="a" style="left:290px;top:262px;width:240px;font-size:20px;line-height:26px">Saving just $5 a week puts $260 toward your goal in a year. Round-ups make it faster.</p>
+  <img class="a" src="assets/pin-pleased.svg" alt="" style="left:530px;top:262px;width:222px;height:222px">
+  <div class="a card" style="left:775px;top:191px;width:574px;height:296px;padding:24px 28px">
+    <p style="font-weight:700;font-size:26px;margin-bottom:16px">How it works</p>
+    ${[['Name it and pick a date','Like “Nintendo Switch” by December 20th.'],['Choose a weekly deposit','$1, $5, $10, $25 or your own amount.'],['Turn on round-ups','Spare change from each purchase goes to your goal.']].map(([t,s],i) => `<div style="display:flex;gap:16px;align-items:center;margin-top:16px"><span style="width:48px;height:48px;border-radius:50%;background:linear-gradient(180deg,#f7ba56,#ff5400);display:grid;place-items:center;font-size:22px;font-weight:700;color:var(--ow);flex:none">${i+1}</span><div><p style="font-weight:700;font-size:21px">${t}</p><p style="font-size:16px">${s}</p></div></div>`).join('')}
+  </div>
+  <div class="a card" style="left:290px;top:548px;width:1024px;height:355px;padding:34px 36px">
+    <p style="font-weight:700;font-size:38px">Start your first goal</p>
+    <p style="width:450px;font-size:21px;line-height:27px;margin-top:14px">Tell puffinplannin what you’re saving for and when you need it. We’ll set up small weekly deposits so you get there on time.</p>
+    <button class="pill a" data-go="goal-new" style="left:46px;top:228px;width:335px;height:65px;font-size:30px">Create a Goal</button>
+    <div class="a" style="left:534px;top:30px;width:440px">
+      <p style="font-weight:600;font-size:23px;margin-bottom:10px">Ideas to get started</p>
+      ${[['Holiday gifts','$500 by December 20th',500,new Date(2026,11,20)],['Emergency fund','$1,000 by spring',1000,new Date(2027,2,20)],['Car repair','$300 in 8 weeks',300,new Date(2027,0,8)]].map(([t,s,amt,end]) => `<button data-act="idea" data-name="${t}" data-amt="${amt}" data-end="${end.getTime()}" style="display:flex;width:440px;height:70px;align-items:center;justify-content:space-between;background:var(--row);border-radius:10px;padding:0 22px 0 18px;margin-top:12px"><span><b style="display:block;font-size:20px">${t}</b><span style="font-size:16px;color:var(--gd)">${s}</span></span><span style="font-size:24px">›</span></button>`).join('')}
+    </div></div></div>`;
+
+// goal form state
+let GF = null;
+const goalForm = edit => { const g = S.goal; GF = edit && !S.noGoal ? {edit:true, name:g.name, amt:g.target.toFixed(2), start:g.start, end:g.end, from:g.from, weeklyOn:g.weekly>0, weekly:g.weekly||5, custom:false, roundUp:g.roundUp, err:''} : {edit:false, name:'', amt:'', start:TODAY, end:new Date(2026,11,20), from:'chk', weeklyOn:true, weekly:5, custom:false, roundUp:false, err:''}; };
+let POP = null; // open popover: 'from','to','freq','date','gfrom','gstart','gend'
+R['goal-new'] = () => {
+  if (!GF) goalForm(false);
+  const f = GF, fa = acct(f.from);
+  const chips = [1,5,10,25].map(v => `<button class="chip ${f.weeklyOn&&!f.custom&&f.weekly===v?'on':''}" data-act="chip" data-v="${v}" aria-pressed="${!f.custom&&f.weekly===v}" ${f.weeklyOn?'':'disabled style="opacity:.5"'}>$${v}</button>`).join('');
+  let h = `<div class="scr" style="height:1024px">${iconNav('goals',1024)}
+    <p class="a g" style="left:302px;top:50px;font-weight:700;font-size:64px;line-height:75px">${f.edit?'Edit Goal':'New Goal'}</p>
+    <p class="a" style="left:302px;top:137px;width:580px;font-size:20px;line-height:25px">With puffinplannin, you can achieve your budgeting goals through weekly deposits and round up deposits.</p>
+    <label class="a lbl" for="gName" style="left:300px;top:244px">Name</label>
+    <div class="a inp" style="left:291px;top:282px"><input id="gName" value="${esc(f.name)}" placeholder="What are you saving for?" autocomplete="off"></div>
+    <label class="a lbl" for="gAmt" style="left:300px;top:366px">Amount</label>
+    <div class="a inp" style="left:291px;top:403px;height:104px;border-radius:20px;font-weight:700;font-size:60px;padding:0 48px 0 40px"><span>$</span><input id="gAmt" inputmode="decimal" value="${esc(f.amt)}" placeholder="0.00" style="text-align:right"></div>
+    <p class="a lbl" style="left:300px;top:532px">Start Date</p>
+    <div class="a" style="left:291px;top:570px;width:560px">${dateBtn('gstart', longDate(f.start))}</div>
+    <p class="a lbl" style="left:300px;top:654px">End Date</p>
+    <div class="a" style="left:291px;top:692px;width:560px">${dateBtn('gend', longDate(f.end))}</div>
+    ${f.err?`<p class="a err" style="left:300px;top:770px;width:560px">${esc(f.err)}</p>`:''}
+    <div class="a card" style="left:900px;top:118px;width:466px;height:634px;border-radius:4px;padding:16px 32px">
+      <p style="font-weight:700;font-size:38px">Deposits</p>
+      <p class="lbl" style="margin-top:12px">Transfer From</p>
+      <div style="position:relative;margin-top:10px" class="${POP==='gfrom'?'open':''}">
+        <button data-act="pop" data-p="gfrom" aria-expanded="${POP==='gfrom'}" style="width:394px;height:62px;border-radius:100px;background:var(--lt);color:var(--gr);display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 13px;font-size:21px;font-weight:500"><span>${fa.name}</span><span style="font-size:17px">${money(fa.bal)}</span></button>
+        ${POP==='gfrom'?`<div class="dd" style="right:0;border-radius:0 0 20px 20px;margin-top:4px">${S.accounts.filter(a=>!a.credit).map(a=>`<button data-act="pick" data-k="gfrom" data-id="${a.id}"><span><span class="o1">${a.name}</span><span class="o2">${a.bank} ...${a.last4}</span></span><span class="ob" style="font-size:20px">${money(a.bal)}</span></button>`).join('')}</div>`:''}
+      </div>
+      <p class="lbl" style="margin-top:24px">Weekly Deposits</p>
+      <button class="tg" role="switch" aria-checked="${f.weeklyOn}" data-act="tgWeekly" aria-label="Weekly deposits" style="margin-top:8px"><i></i><span>${f.weeklyOn?'ON':'OFF'}</span></button>
+      <p class="lbl" style="margin-top:22px">Amount</p>
+      <div style="display:flex;gap:10px;margin-top:8px;align-items:center">${chips}
+        ${f.custom?`<div style="width:86px;height:60px;border-radius:100px;background:linear-gradient(90deg,#ff5400,#f7ba56);display:flex;align-items:center;padding:0 10px;color:var(--ow);font-weight:700">$<input id="gCustom" inputmode="decimal" value="${f.weekly}" aria-label="Custom weekly amount" style="width:52px;background:none;border:0;color:inherit;font:inherit;font-size:20px"></div>`:`<button class="chip" data-act="custom" ${f.weeklyOn?'':'disabled'} style="width:86px;border-radius:100px;font-size:15px;font-weight:500;${f.weeklyOn?'':'opacity:.5'}">Custom</button>`}</div>
+      <p class="lbl" style="margin-top:24px">Round Up Deposits</p>
+      <button class="tg" role="switch" aria-checked="${f.roundUp}" data-act="tgRound" aria-label="Round up deposits" style="margin-top:8px"><i></i><span>${f.roundUp?'ON':'OFF'}</span></button>
+    </div>
+    <button class="a" data-act="cancelGoal" style="left:513px;top:866px;font-weight:500;font-size:26px;color:#fff;padding:8px">Cancel</button>
+    <button class="a pill" data-act="saveGoal" style="left:894px;top:836px;width:335px;height:65px;font-size:30px">Confirm</button>`;
+  return h + `</div>`;
+};
+const dateBtn = (k, label) => `<div style="position:relative" class="${POP===k?'open':''}"><button class="inp" data-act="pop" data-p="${k}" aria-expanded="${POP===k}" style="justify-content:space-between;width:560px"><span>${label}</span><img src="assets/calendar.svg" alt="" width="32" height="32"></button>${POP===k?calendar(k):''}</div>`;
+
+// calendar popover
+let CALM = null;
+const calendar = k => {
+  const sel = k === 'date' ? TF.date : k === 'gstart' ? GF.start : GF.end;
+  if (!CALM || CALM.k !== k) CALM = {k, y: sel.getFullYear(), m: sel.getMonth()};
+  const first = new Date(CALM.y, CALM.m, 1), start = new Date(CALM.y, CALM.m, 1 - first.getDay());
+  let days = '';
+  for (let i = 0; i < 42; i++) { const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i); const on = d.toDateString() === sel.toDateString();
+    days += `<button class="d ${d.getMonth()!==CALM.m?'x':''} ${on?'on':''}" data-act="day" data-k="${k}" data-t="${d.getTime()}" aria-label="${longDate(d)}" ${on?'aria-pressed="true"':''}>${d.getDate()}</button>`; }
+  return `<div class="cal" role="dialog" aria-label="Choose a date"><div class="top"><button data-act="calm" data-d="-1" aria-label="Previous month">‹</button><b>${MONTHS[CALM.m]} ${CALM.y}</b><button data-act="calm" data-d="1" aria-label="Next month">›</button></div>
+    <div class="grid">${['Su','Mo','Tu','We','Th','Fr','Sa'].map(w=>`<span class="wd">${w}</span>`).join('')}${days}</div></div>`;
+};
+
+// transfer state
+let TF;
+const resetTF = () => { TF = {from:null, to:null, amt:'', memo:null, freq:'One Time', date:TODAY, manage:false, failed:false, busy:false}; };
+resetTF();
+const tfTargets = () => [...S.accounts.filter(a => !a.credit), ...(S.noGoal ? [] : [{id:'goal', name:'Nintendo Goal', goal:true}])];
+const tfVal = () => {
+  const n = parseFloat(String(TF.amt).replace(/[^0-9.]/g,'')) || 0;
+  const f = TF.from && acct(TF.from);
+  if (TF.from && TF.to && TF.from === TF.to) return {n, err:'Choose two different accounts.'};
+  if (f && n > avail(f)) return {n, err:`That’s ${money(n - avail(f))} more than ${f.name} has available. Enter ${money(avail(f))} or less.`};
+  if (n > 5000) return {n, err:'The most you can move at once is $5,000.00.'};
+  return {n, err:''};
+};
+const dateText = () => TF.freq === 'Weekly' ? `Every ${DAYS[TF.date.getDay()]}` : TF.freq === 'Monthly' ? `Monthly on the ${ord(TF.date.getDate())}` : longDate(TF.date);
+R.transfer = () => {
+  const v = tfVal(), off = TF.failed ? 36 : 0, f = TF.from && acct(TF.from);
+  const toObj = TF.to === 'goal' ? {name:'Nintendo Goal', goal:true} : TF.to && acct(TF.to);
+  const ok = TF.from && TF.to && v.n > 0 && !v.err;
+  const pickCard = (k, label, x, obj, hdr, opts) => `<div class="tf ${POP===k?'open':''}" style="left:${x}px;top:${99+off}px">
+    <div class="hd" style="${k==='to'?'border-radius:8px 8px 0 0':''}"><span style="font-size:26px">${label}</span>${hdr?`<span>${hdr}</span>`:''}</div>
+    <div class="bd" style="height:172px"><button class="sel" data-act="pop" data-p="${k}" aria-expanded="${POP===k}" aria-haspopup="listbox">
+      ${obj ? `<span><b style="display:block;font-size:42px;font-weight:700;margin-bottom:6px">${obj.name}</b><span style="display:block;font-size:26px;font-weight:500;line-height:30px;padding-left:4px">${obj.goal?`${whole(S.goal.target)} by<br>${MONTHS[S.goal.end.getMonth()]} ${ord(S.goal.end.getDate())}`:`${obj.bank}<br>...${obj.last4}`}</span></span>` : `<span style="font-size:36px;font-weight:700">Choose an account</span>`}<span class="chev"></span></button>
+    ${POP===k?`<div class="dd" role="listbox">${opts.map(o=>`<button role="option" data-act="pick" data-k="${k}" data-id="${o.id}"><span>${o.goal?`<span class="o1">${o.name}</span>`:`<span class="o1">${o.name}</span><span class="o2">${o.bank}<br>...${o.last4}</span>`}</span><span class="ob">${money(o.goal?S.goal.saved:o.bal)}</span></button>`).join('')}</div>`:''}</div></div>`;
+  let h = `<div class="scr" style="height:${1024}px">${iconNav('transfer',1024)}`;
+  if (TF.failed) h += banner(347, 25, 964, 'Your transfer didn’t go through', `${f?f.bank.split(' ')[0]+' '+f.bank.split(' ')[1]:'Your bank'} isn’t responding right now. Your ${money(v.n)} hasn’t moved.`, `<button class="pill" data-act="retry" style="width:146px;height:40px;font-size:20px">Try Again</button>`);
+  h += pickCard('from','From Account',347,f,f?`${money(avail(f))} Available`:'',S.accounts.filter(a=>!a.credit));
+  h += pickCard('to','To Account',851,toObj,toObj?(toObj.goal?`${money(S.goal.saved)} Saved`:`${money(avail(toObj))} Available`):'',tfTargets());
+  h += `<div class="tf" style="left:347px;top:${380+off}px;width:964px"><div class="hd"><span style="font-size:26px">Amount</span></div>
+    <div class="bd" style="height:130px"><label class="amt" for="tfAmt"><span>$</span><input id="tfAmt" inputmode="decimal" autocomplete="off" placeholder="0.00" value="${esc(TF.amt)}" aria-describedby="tfErr"></label>
+    <p style="font-size:18px;padding:0 30px;margin-top:-8px">$5,000.00 Max</p></div></div>
+    <p class="a err" id="tfErr" style="left:357px;top:${569+off}px;width:760px">${esc(v.err)}</p>`;
+  h += TF.memo === null ? `<button class="a" data-act="memo" style="left:1162px;top:${569+off}px;width:149px;text-align:right;font-size:22px">+ Add a Memo</button>`
+    : `<div class="a inp" style="left:851px;top:${566+off}px;width:460px;height:44px;font-size:18px"><input id="tfMemo" placeholder="Memo" value="${esc(TF.memo)}" aria-label="Memo"></div>`;
+  h += `<div class="tf ${POP==='freq'?'open':''}" style="left:347px;top:${623+off}px"><div class="hd"><span style="font-size:26px">Frequency</span></div>
+    <div class="bd" style="height:113px"><button class="sel" data-act="pop" data-p="freq" aria-expanded="${POP==='freq'}" style="padding-left:30px"><span style="font-size:38px;font-weight:500">${TF.freq}</span><span class="chev"></span></button>
+    ${POP==='freq'?`<div class="dd">${['One Time','Weekly','Monthly'].map(o=>`<button data-act="pick" data-k="freq" data-id="${o}" style="min-height:58px;font-size:18px">${o}</button>`).join('')}</div>`:''}</div></div>
+    <div class="tf ${POP==='date'?'open':''}" style="left:851px;top:${623+off}px"><div class="hd"><span style="font-size:26px">Date</span></div>
+    <div class="bd" style="height:113px"><button class="sel" data-act="pop" data-p="date" aria-expanded="${POP==='date'}" style="padding:0 30px"><span style="font-size:32px;font-weight:500">${dateText()}</span><img src="assets/calendar.svg" alt="" width="45" height="45"></button>
+    ${POP==='date'?calendar('date'):''}</div></div>
+    <button class="a" data-act="cancelTf" style="left:493px;top:${857+off}px;font-weight:500;font-size:26px;color:#fff;padding:8px">Cancel</button>
+    <button class="a pill" data-act="doTf" style="left:879px;top:${851+off}px;width:335px;height:54px;font-size:32px" ${ok&&!TF.busy?'':'disabled'}>${TF.busy?'Sending…':TF.manage&&TF.freq==='Weekly'?'Save':'Transfer'}</button>`;
+  if (MODAL === 'stop') h += `<div class="ov"><div class="mdl" role="alertdialog" aria-modal="true" aria-labelledby="mT"><h2 id="mT">Stop your weekly deposit?</h2>
+    <p>${money(S.goal.weekly)} will stop moving from Checking to your Nintendo Switch goal every Friday. Without it, you won’t reach ${whole(S.goal.target)} by ${MONTHS[S.goal.end.getMonth()]} ${ord(S.goal.end.getDate())}.</p>
+    <p style="font-weight:700">The ${money(S.goal.saved)} you’ve already saved stays in your goal.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px"><button data-act="keepDep" style="font-size:18px;padding:10px 46px">Keep Deposits</button><button class="pill" data-act="stopDep" style="width:250px;height:50px;font-size:20px">Stop Deposits</button></div></div></div>`;
+  return h + `</div>`;
+};
+let MODAL = null;
+
+R.reports = () => {
+  const g = S.goal, toGo = Math.max(0, g.target - g.saved), weeks = 5, pace = g.saved + 12.5 * weeks;
+  const rows = [['<b>Week</b>','<b>Spent vs. $324.98 avg</b>','<b>Deposited</b>'],['11/8','$257.04 · <small>$67.94 under</small>','$13.00'],['11/1','$313.74 · <small>$11.24 under</small>','$12.00'],['10/25','$391.60 · <small>$66.62 over</small>','$15.60'],['10/18','$338.15 · <small>$13.17 over</small>','$12.41'],['10/11','$284.53 · <small>$40.45 under</small>','$10.87'],['10/4','$296.88 · <small>$28.10 under</small>','$11.12'],['10/2','$354.48 · <small>$29.47 over</small>','$16.43']];
+  return `<div class="scr" style="height:1024px">${iconNav('reports',1024)}
+    <div class="a" style="left:289px;top:49px;display:flex;gap:24px;align-items:baseline;white-space:nowrap"><p class="g" style="font-weight:700;font-size:64px">Reports</p><p style="font-size:22px">Weekly spending &amp; goal deposits · Oct 4 – Nov 14</p></div>
+    <div class="a card" style="left:289px;top:170px;width:537px;padding:24px 32px 32px"><p style="font-size:22px">Spent this week · Nov 8–14</p><p class="g sk" style="display:inline-block;font-weight:800;font-size:72px;margin-top:8px">$257.04</p><p class="sk" style="font-weight:700;font-size:22px;margin-top:8px">$67.94 below your $324.98 weekly average</p></div>
+    <div class="a card" style="left:858px;top:170px;width:538px;padding:24px 32px 32px"><p style="font-size:22px">Saved for ${S.noGoal?'your goal':esc(g.name)}</p><div style="display:flex;gap:16px;align-items:baseline;margin-top:8px"><p class="g sk" style="font-weight:800;font-size:72px">${S.noGoal?'$0.00':money(g.saved)}</p><p class="sk" style="font-size:36px">of ${whole(g.target)}</p></div><p class="sk" style="font-weight:700;font-size:22px;margin-top:8px">$75.00 deposited in 6 weeks · $12.50 a week</p></div>
+    <div class="a" style="left:289px;top:430px"><p style="font-weight:700;font-size:28px;margin-bottom:16px">Weekly Reports</p>
+      <div class="tb" style="grid-template-columns:99px 307px 126px">${rows.map((r,i)=>r.map(c=>`<div style="background:${i%2?'#5e5c58':'#373333'}"><span class="sk">${c}</span></div>`).join('')).join('')}</div>
+      <p style="font-size:18px;width:532px;margin-top:16px">Weeks run Sunday–Saturday; this week is through Nov 13. Average = weekly spending Oct 4 – Nov 7, excluding rent and bills. Deposits = $5.00 weekly auto-deposit + round-ups.</p></div>
+    <div class="a card" style="left:931px;top:430px;width:465px;height:532px;padding:24px 32px 32px;display:flex;flex-direction:column;gap:30px">
+      <p style="font-weight:700;font-size:28px">To reach ${whole(g.target)} by ${MONTHS[g.end.getMonth()].slice(0,3)} ${g.end.getDate()}</p>
+      <p class="sk" style="font-size:22px">${money(toGo)} to go · ${weeks} weekly deposits left</p>
+      <p class="sk" style="font-weight:700;font-size:22px;text-align:center">${g.saved >= g.target ? 'You’ve reached your goal!' : `At this pace you’ll only have ${money(pace)} by ${MONTHS[g.end.getMonth()].slice(0,3)} ${g.end.getDate()}`}</p>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:22px"><p>Close the gap:</p><p style="color:var(--ow)">Spend less: stay under $282.48 a week and move the rest to your goal</p><p style="color:var(--ow)">Deposit more: add $42.50 a week to your ${money(g.weekly||5)} deposit</p></div>
+      <button class="pill" data-act="raise" style="width:335px;height:54px;margin:-20px 0 0 10px;font-size:28px">Raise Weekly Deposit</button></div></div>`;
+};
+
+// ---------- render / routing ----------
+const SCREENS = ['dashboard','goals','goal-new','accounts','account-chk','transfer','reports'];
+let cur = 'dashboard', loadTimer;
+const render = () => {
+  const st = $('#stage');
+  st.innerHTML = R[cur]();
+  fit();
+};
+const go = id => { if (id === 'settings') return toast("Settings aren't designed yet"); if (location.hash.slice(1) === id) show(); else location.hash = id; };
+const show = () => {
+  let id = location.hash.slice(1);
+  if (!SCREENS.includes(id)) id = 'dashboard';
+  if (id === 'goal-new' && cur !== 'goal-new' && !GF) goalForm(false);
+  if (id !== 'goal-new') GF = null;
+  if (id !== 'transfer' && cur === 'transfer') { resetTF(); MODAL = null; }
+  POP = null; CALM = null; cur = id;
+  render(); scrollTo(0, 0);
+  if (S.showLoading) { $('#stage').firstElementChild.classList.add('loading'); clearTimeout(loadTimer); loadTimer = setTimeout(() => $('#stage .loading')?.classList.remove('loading'), 1200); }
+};
+addEventListener('hashchange', show);
+
+let tt;
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); };
+
+// ---------- actions ----------
+const pushTx = (date, name, amt) => { S.recent.unshift([date, name, Math.abs(amt)]); };
+const A = {
+  closeAlert: () => { S.alertClosed = true; render(); },
+  acct: el => { const id = el.dataset.id; if (id !== 'chk') return toast(`Details for ${acct(id).name} aren't designed yet`); S.expanded = S.expanded === id ? null : id; render(); },
+  reconnect: el => { el.textContent = 'Reconnecting…'; el.disabled = true; setTimeout(() => { S.syncFail = false; $('#stSync').checked = false; render(); toast('Savings (Misc.) is synced'); }, 1200); },
+  manage: () => { resetTF(); Object.assign(TF, {from:'chk', to:'goal', amt:S.goal.weekly?S.goal.weekly.toFixed(2):'5.00', freq:'Weekly', manage:true}); go('transfer'); },
+  raise: () => { if (S.noGoal) return go('goal-new'); resetTF(); Object.assign(TF, {from:'chk', to:'goal', amt:(42.5 + (S.goal.weekly||5)).toFixed(2), freq:'Weekly', manage:true}); go('transfer'); },
+  transferFrom: () => { resetTF(); TF.from = 'chk'; go('transfer'); },
+  confirmTx: () => { const n = S.chkPending.length; S.chkPosted.unshift(...S.chkPending); S.chkPending = []; const a = acct('chk'); a.pending = 0; render(); toast(`${n} pending transactions confirmed`); },
+  editGoal: () => { goalForm(true); go('goal-new'); },
+  idea: el => { goalForm(false); GF.name = el.dataset.name; GF.amt = (+el.dataset.amt).toFixed(2); GF.end = new Date(+el.dataset.end); go('goal-new'); },
+  pop: el => { const p = el.dataset.p; POP = POP === p ? null : p; CALM = null; render(); },
+  pick: el => { const k = el.dataset.k, id = el.dataset.id; POP = null;
+    if (k === 'gfrom') GF.from = id;
+    else if (k === 'freq') { if (TF.manage && TF.freq === 'Weekly' && id !== 'Weekly' && S.goal.weekly) { MODAL = 'stop'; TF.pendingFreq = id; } else TF.freq = id; }
+    else TF[k] = id;
+    render(); },
+  calm: el => { CALM.m += +el.dataset.d; if (CALM.m < 0) { CALM.m = 11; CALM.y--; } if (CALM.m > 11) { CALM.m = 0; CALM.y++; } render(); },
+  day: el => { const d = new Date(+el.dataset.t), k = el.dataset.k; if (k === 'date') TF.date = d; else if (k === 'gstart') GF.start = d; else GF.end = d; POP = null; render(); },
+  memo: () => { TF.memo = ''; render(); $('#tfMemo')?.focus(); },
+  cancelTf: () => { resetTF(); go('dashboard'); },
+  keepDep: () => { MODAL = null; TF.freq = 'Weekly'; render(); },
+  stopDep: () => { MODAL = null; S.goal.weekly = 0; const saved = money(S.goal.saved); resetTF(); render(); toast(`Weekly deposit stopped. Your ${saved} stays in your goal.`); },
+  retry: () => { S.failNext = false; $('#stFail').checked = false; TF.failed = false; A.doTf(); },
+  doTf: () => {
+    const v = tfVal(); if (!TF.from || !TF.to || !(v.n > 0) || v.err) return;
+    TF.busy = true; render();
+    setTimeout(() => {
+      TF.busy = false;
+      if (S.failNext) { TF.failed = true; render(); return; }
+      const f = acct(TF.from), toName = TF.to === 'goal' ? 'your Nintendo Switch goal' : acct(TF.to).name;
+      if (TF.manage && TF.freq === 'Weekly' && TF.to === 'goal') { S.goal.weekly = v.n; resetTF(); go('goals'); toast(`Weekly deposit set to ${money(v.n)} every Friday`); return; }
+      if (TF.freq !== 'One Time') { const msg = `Scheduled ${money(v.n)} ${TF.freq.toLowerCase()} from ${f.name} to ${toName}`; resetTF(); render(); return toast(msg); }
+      f.bal -= v.n;
+      if (TF.to === 'goal') { S.goal.saved = Math.round((S.goal.saved + v.n) * 100) / 100; S.goal.deposits.unshift([md(TODAY), v.n]); S.chkPosted.unshift([md(TODAY), 'Goal Deposit', -v.n]); }
+      else { acct(TF.to).bal += v.n; if (TF.from === 'chk') S.chkPosted.unshift([md(TODAY), `Transfer to ${acct(TF.to).name}`, -v.n]); }
+      pushTx(md(TODAY), `Transfer to ${TF.to === 'goal' ? 'Nintendo Goal' : acct(TF.to).name}`, v.n);
+      resetTF(); render(); toast(`Moved ${money(v.n)} from ${f.name} to ${toName}`);
+    }, 700);
+  },
+  tgWeekly: () => { GF.weeklyOn = !GF.weeklyOn; render(); },
+  tgRound: () => { GF.roundUp = !GF.roundUp; render(); },
+  chip: el => { GF.weekly = +el.dataset.v; GF.custom = false; render(); },
+  custom: () => { GF.custom = true; render(); $('#gCustom')?.select(); },
+  cancelGoal: () => { GF = null; history.length > 1 ? history.back() : go('goals'); },
+  saveGoal: () => {
+    const amt = parseFloat(String(GF.amt).replace(/[^0-9.]/g,''));
+    GF.err = !GF.name.trim() ? 'Give your goal a name.' : !(amt > 0) ? 'Enter how much you want to save.' : GF.end <= GF.start ? 'Pick an end date after the start date.' : GF.weeklyOn && !(GF.weekly > 0) ? 'Enter a weekly deposit amount.' : '';
+    if (GF.err) return render();
+    const keep = GF.edit ? S.goal : {saved:0, deposits:[]};
+    S.goal = {...keep, name:GF.name.trim(), target:amt, start:GF.start, end:GF.end, from:GF.from, weekly:GF.weeklyOn?GF.weekly:0, roundUp:GF.roundUp, deposits:keep.deposits};
+    const wasEdit = GF.edit; S.noGoal = false; $('#stNoGoal').checked = false; if (S.dash === 'empty') { S.dash = 'default'; document.querySelector('input[name=dash][value=default]').checked = true; }
+    GF = null; go('goals'); toast(wasEdit ? 'Goal updated' : `Goal created: ${S.goal.name}`);
+  },
+};
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-go],[data-act],[data-toast]');
+  if (!el) { if (POP && !e.target.closest('.dd,.cal')) { POP = null; render(); } return; }
+  if (el.dataset.toast) return toast(el.dataset.toast);
+  if (el.dataset.go) { if (el.dataset.go === 'transfer' && cur !== 'transfer') resetTF(); return go(el.dataset.go); }
+  A[el.dataset.act]?.(el);
+});
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button]')) { e.preventDefault(); e.target.click(); }
+  if (e.key === 'Escape' && (POP || MODAL)) { POP = null; if (MODAL) { MODAL = null; TF.freq = 'Weekly'; } render(); }
+});
+// inputs keep focus: update state without re-render, except where the screen must change
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'tfAmt') { TF.amt = t.value.replace(/[^0-9.,]/g,''); const v = tfVal(); $('#tfErr').textContent = v.err; const b = $('[data-act=doTf]'); b.disabled = !(TF.from && TF.to && v.n > 0 && !v.err); }
+  if (t.id === 'tfMemo') TF.memo = t.value;
+  if (t.id === 'gName') GF.name = t.value;
+  if (t.id === 'gAmt') GF.amt = t.value.replace(/[^0-9.,]/g,'');
+  if (t.id === 'gCustom') GF.weekly = parseFloat(t.value) || 0;
+});
+document.addEventListener('focusout', e => {
+  if (e.target.id === 'tfAmt' && TF.amt) { const n = parseFloat(TF.amt.replace(/,/g,'')); if (n >= 0) { TF.amt = n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); e.target.value = TF.amt; } }
+  if (e.target.id === 'gAmt' && GF?.amt) { const n = parseFloat(GF.amt.replace(/,/g,'')); if (n >= 0) { GF.amt = n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); e.target.value = GF.amt; } }
+});
+
+// states panel
+$('#spBtn').addEventListener('click', () => { const o = $('#sp').classList.toggle('open'); $('#spBtn').setAttribute('aria-expanded', o); });
+document.querySelectorAll('input[name=dash]').forEach(r => r.addEventListener('change', () => { S.dash = r.value; S.alertClosed = false; if (cur === 'dashboard') render(); else go('dashboard'); }));
+$('#stSync').addEventListener('change', e => { S.syncFail = e.target.checked; S.expanded = null; if (cur === 'accounts') render(); else go('accounts'); });
+$('#stNoGoal').addEventListener('change', e => { S.noGoal = e.target.checked; if (cur === 'goals') render(); else go('goals'); });
+$('#stFail').addEventListener('change', e => { S.failNext = e.target.checked; if (cur !== 'transfer') go('transfer'); });
+$('#stLoad').addEventListener('change', e => { S.showLoading = e.target.checked; if (S.showLoading) show(); });
+
+// scale the 1440px artboard to the window
+const fit = () => {
+  const k = Math.min(1, innerWidth / 1440), scr = $('#stage').firstElementChild;
+  $('#stage').style.transform = `scale(${k})`;
+  $('#wrap').style.height = (scr ? scr.offsetHeight : 1024) * k + 'px';
+};
+const ro = new ResizeObserver(fit); ro.observe(document.documentElement);
+show();
+}
+</script>
+</body>
+</html>

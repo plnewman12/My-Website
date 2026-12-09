@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="504" height="110" viewBox="0 0 504 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Sparkline" clip-path="url(#clip0_0_314)">
+<path id="Vector" d="M0 108H504" stroke-width="2" stroke="#D3CFC7" stroke-opacity="0.4"/>
+<path id="Vector_2" d="M0 92L40 88L80 95L120 40L160 48L200 60L240 70L280 74L320 30L360 38L400 52L440 60L480 58L504 62V108H0V92Z" fill="url(#paint0_linear_0_314)"/>
+<path id="Vector_3" d="M0 92L40 88L80 95L120 40L160 48L200 60L240 70L280 74L320 30L360 38L400 52L440 60L480 58L504 62" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint1_linear_0_314)"/>
+<path id="Vector_4" d="M504 69C507.866 69 511 65.866 511 62C511 58.134 507.866 55 504 55C500.134 55 497 58.134 497 62C497 65.866 500.134 69 504 69Z" fill="#171515" stroke-width="3" stroke="#F7BA56"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_314" x1="0" y1="30" x2="0" y2="108" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF5400" stop-opacity="0.4"/>
+<stop offset="1" stop-color="#FF5400" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_314" x1="0" y1="30" x2="504" y2="30" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF5400"/>
+<stop offset="1" stop-color="#F7BA56"/>
+</linearGradient>
+<clipPath id="clip0_0_314">
+<rect width="504" height="110" fill="white"/>
+</clipPath>
+</defs>
+</svg>
