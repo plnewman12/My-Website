@@ -86,9 +86,9 @@ p { margin: 0; }
   transform: rotate(15.84deg);
 }
 
-/* Home page only: the logo does one spin when the page opens */
-.site-header .nav-logo[aria-current="page"] img {
-  animation: logo-spin 900ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+/* Home page only: the large hero creature does one spin when the page opens */
+.hero-creature img {
+  animation: logo-spin 1400ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
 }
 
 @keyframes logo-spin {
@@ -97,7 +97,7 @@ p { margin: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-header .nav-logo[aria-current="page"] img { animation: none; }
+  .hero-creature img { animation: none; }
 }
 
 /* ---------- Page column ---------- */
@@ -766,11 +766,20 @@ main.case-study {
 .highlights { margin: 0; padding: 0; list-style: none; }
 
 .highlights li {
-  width: var(--w);
+  display: flex;
+  align-items: center;
   margin: var(--mt, 0px) 0 0 calc(var(--x) - var(--gutter-l));
 }
 
-.highlights img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.highlights img { flex: none; width: var(--w); aspect-ratio: 1; object-fit: cover; }
+
+/* Text starts at x 286 in the Figma frame, 267px wide */
+.theme-aspen .highlights p {
+  flex: none;
+  width: 267px;
+  margin-left: calc(286px - var(--x) - var(--w));
+  padding-left: 0;
+}
 
 .theme-aspen .prototype-button { margin-top: 42px; }
 
@@ -872,8 +881,10 @@ main.case-study {
   .theme-aspen .board-items > * { position: relative; left: auto; top: auto; width: 100%; }
   .theme-aspen .board--posters .poster-1 { aspect-ratio: 211 / 263; object-fit: cover; object-position: 50% 50%; }
   .theme-aspen .poster-2 { rotate: none; }
-  .highlights { display: flex; justify-content: center; gap: 12px; }
-  .highlights li { flex: 1; width: auto; max-width: 160px; margin: 0; }
+  .highlights li { gap: 16px; margin: 12px 0 0; }
+  .highlights li:first-child { margin-top: 0; }
+  .highlights img { width: 120px; }
+  .theme-aspen .highlights p { flex: 1; width: auto; margin-left: 0; }
   .aspen-hero .credit { margin-right: 0; margin-left: 0; padding: 0 10px; }
   .theme-aspen .board-items > img.cover { width: 100%; }
 }
