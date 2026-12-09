@@ -495,7 +495,7 @@ main.case-study {
 
 /* Hero */
 .home-hero { min-height: 515px; margin-top: 4px; }
-.home-hero .wrap { padding: 121.5px 0 0; }
+.home-hero .wrap { padding: 169.5px 0 0; }
 
 .home-hero h1 { margin: 0; font-weight: 400; }
 
@@ -513,7 +513,7 @@ main.case-study {
 .hero-creature {
   position: absolute;
   left: 381.2px;
-  top: -12px;
+  top: 36px;
   width: 412.1px;
   height: 423.1px;
   display: grid;
