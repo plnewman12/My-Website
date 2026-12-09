@@ -29,8 +29,10 @@
           <span class="kicker">Paige Newman’s</span>
           <img class="portfolio" src="images/home/portfolio-lettering.svg" width="368" height="170" alt="Portfolio">
         </h1>
-        <div class="hero-creature" aria-hidden="true">
-          <img src="images/home/hero-creature.svg" width="328.79" height="346.33" alt="">
+        <div class="hero-creature">
+          <button class="creature-spin" type="button" aria-label="Spin the dog">
+            <img src="images/home/hero-creature.svg" width="328.79" height="346.33" alt="">
+          </button>
         </div>
       </div>
     </section>
@@ -114,5 +116,14 @@
 
   </main>
 
+  <script>
+    // Clicking the hero dog replays its spin
+    document.querySelector('.creature-spin').addEventListener('click', function () {
+      var img = this.querySelector('img');
+      img.style.animation = 'none';
+      void img.offsetWidth;
+      img.style.animation = '';
+    });
+  </script>
 </body>
 </html>

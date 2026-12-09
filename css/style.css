@@ -521,6 +521,18 @@ main.case-study {
   pointer-events: none;
 }
 
+.creature-spin {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.creature-spin:focus-visible { outline: 3px solid var(--on-band); outline-offset: 6px; border-radius: 50%; }
+
 .hero-creature img {
   width: 328.79px;
   height: 346.33px;
