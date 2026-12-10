@@ -954,4 +954,5 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
   .case-hero .title-2line { line-height: 1.1; }
   .case-blocks .meta--row { grid-template-columns: 1fr 1fr; margin-left: 0; }
   .case-blocks .board-items > img.cover { width: 100%; }
+  .case-blocks .board--flats .flat-wide { grid-column: 1 / -1; }
 }
