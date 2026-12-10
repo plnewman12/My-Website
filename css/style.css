@@ -757,7 +757,7 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 .case-blocks .meta--row {
   display: grid;
   grid-template-columns: 284px auto;
-  margin-left: calc(101px - var(--gutter-l));
+  margin-left: calc(var(--mx, 101px) - var(--gutter-l));
   text-align: left;
 }
 .case-blocks .meta--row > div + div { margin-top: 0; }
