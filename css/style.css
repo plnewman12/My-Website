@@ -788,7 +788,7 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 
 .case-blocks figcaption {
   position: relative;
-  left: 50%;
+  left: calc(50% + var(--cdx, 0px));
   width: var(--cw, 100%);
   margin: var(--cg, 8px) 0 0;
   transform: translateX(-50%);
@@ -822,6 +822,9 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 
 .case-blocks .board-items > img.cover { width: var(--w); }
 .case-blocks .poster-2 { rotate: -0.66deg; }
+
+/* FOX web banners: the caption sits under the square banner, mid-board */
+.case-blocks .board--banners figcaption { position: absolute; top: var(--cy); margin: 0; }
 
 /* Letterform highlights, stacked down the left */
 .highlights { margin: 0; padding: 0; list-style: none; }
@@ -955,4 +958,8 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
   .case-blocks .meta--row { grid-template-columns: 1fr 1fr; margin-left: 0; }
   .case-blocks .board-items > img.cover { width: 100%; }
   .case-blocks .board--flats .flat-wide { grid-column: 1 / -1; }
+  .case-blocks .board--insta .board-items { grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .case-blocks .board--banners .banner-wide { grid-column: 1 / -1; }
+  .case-blocks .board--banners .board-items { align-items: start; }
+  .case-blocks .board--banners figcaption { position: relative; top: auto; margin-top: 8px; }
 }
