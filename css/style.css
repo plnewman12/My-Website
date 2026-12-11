@@ -666,6 +666,23 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
   background: var(--on-band);
 }
 
+/* Bars fill from the left the first time Skills scrolls into view.
+   Only when the script has run (html.js), so the bars always show without it. */
+.js .skill-bar span {
+  clip-path: inset(0 100% 0 0 round 100px);
+  transition: clip-path 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.js .skill-list.is-filled .skill-bar span { clip-path: inset(0 0 0 0 round 100px); }
+.js .skill-list li:nth-child(2) .skill-bar span { transition-delay: 0.1s; }
+.js .skill-list li:nth-child(3) .skill-bar span { transition-delay: 0.2s; }
+.js .skill-list li:nth-child(4) .skill-bar span { transition-delay: 0.3s; }
+.js .skill-list li:nth-child(5) .skill-bar span { transition-delay: 0.4s; }
+.js .skill-list li:nth-child(6) .skill-bar span { transition-delay: 0.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .skill-bar span { clip-path: none; transition: none; }
+}
+
 /* Work */
 .work { min-height: 524px; }
 .work .lettering { margin-top: 31px; }

@@ -124,6 +124,19 @@
       void img.offsetWidth;
       img.style.animation = '';
     });
+
+    // Skill bars fill up the first time the Skills section scrolls into view
+    var skillList = document.querySelector('.skill-list');
+    if ('IntersectionObserver' in window) {
+      document.documentElement.classList.add('js');
+      var skillsObserver = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          skillList.classList.add('is-filled');
+          skillsObserver.disconnect();
+        }
+      }, { threshold: 0.4 });
+      skillsObserver.observe(skillList);
+    }
   </script>
 </body>
 </html>
