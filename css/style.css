@@ -86,6 +86,22 @@ p { margin: 0; }
   transform: rotate(15.84deg);
 }
 
+/* Back arrow: every page but home, pointing one level up */
+.site-header .nav-back {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  color: var(--ink);
+  transform: translateY(-50%);
+  transition: transform 150ms ease;
+}
+
+.site-header .nav-back:hover { transform: translate(-3px, -50%); }
+.site-header .nav-back:focus-visible { outline: 3px solid var(--ink); outline-offset: 0; border-radius: 6px; }
+
 /* Home page only: the large hero creature does one spin when the page opens */
 .hero-creature img {
   animation: logo-spin 2000ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
@@ -969,6 +985,8 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 
   .site-header { grid-template-columns: 1fr 120px 1fr; }
   .site-header .nav-work { margin-right: 0; }
+  .site-header .nav-back { left: 2px; padding: 8px; }
+  .site-header .nav-back svg { width: 26px; height: auto; }
 
   .hero-mockup {
     position: relative;
