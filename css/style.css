@@ -943,6 +943,9 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
   color: var(--on-band);
 }
 
+.zoomable { cursor: zoom-in; }
+.zoomable:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
 .lightbox::backdrop { background: transparent; }
 .lightbox:focus { outline: none; }
 

@@ -152,48 +152,7 @@
 
   </main>
 
-  <!-- Full-size viewer: opens when a photo is clicked -->
-  <dialog class="lightbox" aria-label="Photo viewer" tabindex="-1" autofocus>
-    <img src="" alt="">
-    <p class="lightbox-count" aria-live="polite"></p>
-    <button class="lightbox-close" type="button" aria-label="Close">×</button>
-    <button class="lightbox-prev" type="button" aria-label="Previous photo">‹</button>
-    <button class="lightbox-next" type="button" aria-label="Next photo">›</button>
-  </dialog>
-
-  <script>
-    (() => {
-      const links = [...document.querySelectorAll('.gallery a')];
-      const box = document.querySelector('.lightbox');
-      const img = box.querySelector('img');
-      const count = box.querySelector('.lightbox-count');
-      let current = 0;
-
-      const show = (i) => {
-        current = (i + links.length) % links.length;
-        const thumb = links[current].querySelector('img');
-        img.src = links[current].href;
-        img.alt = thumb.alt;
-        count.textContent = `${current + 1} / ${links.length}`;
-      };
-
-      links.forEach((link, i) => link.addEventListener('click', (e) => {
-        e.preventDefault();
-        show(i);
-        box.showModal();
-      }));
-
-      box.querySelector('.lightbox-close').addEventListener('click', () => box.close());
-      box.querySelector('.lightbox-prev').addEventListener('click', () => show(current - 1));
-      box.querySelector('.lightbox-next').addEventListener('click', () => show(current + 1));
-      box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
-      box.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') show(current - 1);
-        if (e.key === 'ArrowRight') show(current + 1);
-      });
-      box.addEventListener('close', () => links[current].focus());
-    })();
-  </script>
-
+  <!-- Full-size viewer: js/lightbox.js -->
+  <script src="js/lightbox.js" defer></script>
 </body>
 </html>
