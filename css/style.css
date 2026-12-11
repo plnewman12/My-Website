@@ -550,7 +550,7 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 
 /* Hero */
 .home-hero { min-height: 515px; margin-top: 4px; }
-.home-hero .wrap { padding: 169.5px 0 0; }
+.home-hero .wrap { padding: 124.5px 0 0; }
 
 .home-hero h1 { margin: 0; font-weight: 400; }
 
@@ -568,7 +568,7 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 .hero-creature {
   position: absolute;
   left: 381.2px;
-  top: 84px;
+  top: 39px;
   width: 412.1px;
   height: 423.1px;
   display: grid;
