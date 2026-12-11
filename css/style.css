@@ -431,6 +431,22 @@ main.case-study {
 .work-page h1 { margin: 0; }
 .work-page .lettering { transform: translateX(-10.5px); }
 
+/* Bone, tooth and jaw drawings at the foot of the category pages.
+   Figma "bottom banner" frame: the group is 540 x 210 px; each drawing's
+   box and rotation are given as % of that group so it scales down. */
+.bottom-art {
+  position: relative;
+  width: min(540px, 100% - 40px);
+  aspect-ratio: 540 / 210;
+  margin: 80px auto 0;
+  pointer-events: none;
+}
+
+.bottom-art img { position: absolute; max-width: none; }
+.bottom-art-bone  { left: 2.369%;  top: 30.21%; width: 32.109%; height: 47.18%; rotate: 24.86deg; }
+.bottom-art-tooth { left: 38.863%; top: 11.30%; width: 15.265%; height: 59.80%; }
+.bottom-art-jaw   { left: 56.80%;  top: 20.74%; width: 40.176%; height: 59.38%; rotate: -25.79deg; }
+
 /* Work: black category tiles with white lettering */
 .category-grid {
   display: grid;
