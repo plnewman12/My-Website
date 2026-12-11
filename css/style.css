@@ -10,6 +10,7 @@
   --page: #ffffff;
   --band: #000000;
   --on-band: #ffffff;
+  --caption: #6b6b6b;      /* grey image captions */
   --frame: 640px;          /* Figma frame width */
   --gutter-l: 41px;        /* section headings + rules start here */
   --gutter-r: 46px;        /* rules are 553px wide */
@@ -231,6 +232,9 @@ main.case-study {
 .two-up p { padding: 0; }
 
 /* Figures */
+figcaption,
+.figcaption { color: var(--caption); }
+
 .figure { margin: 0; }
 .figure img { width: 100%; }
 
