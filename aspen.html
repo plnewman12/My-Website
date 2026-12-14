@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Knewave&family=Martel+Sans:wght@800&family=Open+Sans:wdth,wght@75,400;75,600;75,700&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/Aspen.otf" as="font" type="font/otf" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="case-blocks">
@@ -189,6 +190,45 @@
         </div>
         <figcaption>Complete punctuation set</figcaption>
       </figure>
+
+      <!-- Interactive specimen: set in fonts/Aspen.otf, driven by js/specimen.js -->
+      <h3 class="blk" style="--mt: 44px">Try Aspen</h3>
+      <div class="specimen blk" id="tester" style="--mt: 12px">
+        <div class="specimen-presets" role="group" aria-label="Sample text">
+          <button type="button" data-text="Eskerrik asko" aria-pressed="true">Eskerrik asko</button>
+          <button type="button" data-text="Pinpilinpauxa">Pinpilinpauxa</button>
+          <button type="button" data-text="Dantzatu nahi al duzu nirekin?">Dantzatu nahi al duzu nirekin?</button>
+          <button type="button" data-text="The quick brown fox jumps over the lazy dog.">The quick brown fox…</button>
+        </div>
+        <label class="visually-hidden" for="tester-text">Type to preview Aspen</label>
+        <textarea class="specimen-text" id="tester-text" rows="1" spellcheck="false" autocomplete="off">Eskerrik asko</textarea>
+        <div class="specimen-controls">
+          <label class="specimen-size">
+            <span>Size</span>
+            <input type="range" id="tester-size" min="20" max="160" value="64" step="1">
+            <output for="tester-size" id="tester-size-out">64px</output>
+          </label>
+          <div class="specimen-seg" role="group" aria-label="Case">
+            <button type="button" data-case="none" aria-pressed="true">Aa</button>
+            <button type="button" data-case="uppercase" aria-pressed="false">AA</button>
+            <button type="button" data-case="lowercase" aria-pressed="false">aa</button>
+          </div>
+          <label class="specimen-switch">
+            <input type="checkbox" id="tester-liga" checked>
+            <span>Digraphs</span>
+          </label>
+          <button type="button" class="specimen-invert" id="tester-invert" aria-pressed="false">Invert</button>
+        </div>
+      </div>
+
+      <div class="glyphs blk" id="glyphs" style="--mt: 28px">
+        <div class="glyph-view" aria-live="polite">
+          <span class="glyph-big" id="glyph-big">A</span>
+          <span class="glyph-name" id="glyph-name">A · U+0041</span>
+        </div>
+        <div class="glyph-sets" id="glyph-sets"></div>
+      </div>
+      <p class="glyph-hint blk" style="--mt: 8px">Hover or tap any character to see it up close.</p>
     </section>
 
     <!-- Letterform Highlights -->
@@ -265,5 +305,6 @@
   </main>
 
   <script src="js/lightbox.js" defer></script>
+  <script src="js/specimen.js" defer></script>
 </body>
 </html>
