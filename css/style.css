@@ -912,19 +912,19 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 
 .case-blocks .prototype-button { margin-top: 42px; }
 
-/* Aspen section headings: a hand-drawn sheep after each, alternating */
-.theme-aspen .section > h2::after {
+/* Aspen section headings: a hand-drawn sheep before each, alternating */
+.theme-aspen .section > h2::before {
   content: "";
   display: inline-block;
-  width: 29px;
-  height: 34px;
-  margin-left: 10px;
-  vertical-align: -5px;
+  width: 45px;
+  height: 52px;
+  margin: -12px 12px -12px 0;   /* bigger than the line, without pushing the rule down */
+  vertical-align: 4px;
   background: url("../images/aspen/sheep-1.svg") center / contain no-repeat;
 }
 
-.theme-aspen .section:nth-of-type(odd) > h2::after {
-  width: 41px;
+.theme-aspen .section:nth-of-type(odd) > h2::before {
+  width: 63px;
   background-image: url("../images/aspen/sheep-2.svg");
 }
 
