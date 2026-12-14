@@ -20,7 +20,12 @@
     text.style.height = `${text.scrollHeight}px`;
   };
 
+  const translation = document.getElementById('tester-translation');
+
   const press = (group, on) => group.forEach((b) => b.setAttribute('aria-pressed', String(b === on)));
+
+  // English translation under the Basque samples; hidden for anything else
+  const translate = (b) => { translation.textContent = b?.dataset.translation ?? ''; };
 
   const setSize = () => {
     text.style.setProperty('--size', `${size.value}px`);
@@ -31,11 +36,14 @@
   presets.forEach((b) => b.addEventListener('click', () => {
     text.value = b.dataset.text;
     press(presets, b);
+    translate(b);
     fit();
   }));
 
   text.addEventListener('input', () => {
-    press(presets, presets.find((b) => b.dataset.text === text.value));
+    const match = presets.find((b) => b.dataset.text === text.value);
+    press(presets, match);
+    translate(match);
     fit();
   });
 

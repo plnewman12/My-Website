@@ -975,6 +975,17 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 }
 
 .specimen-text:focus { outline: none; }
+
+.case-blocks .specimen-translation {
+  margin: -4px 0 0;
+  padding: 0 16px 12px;
+  color: var(--caption);
+  font-size: 14px;
+  font-style: italic;
+}
+
+.case-blocks .specimen-translation:empty { display: none; }
+
 .specimen:focus-within { box-shadow: 0 0 0 3px var(--page), 0 0 0 6px var(--ink); }
 
 .specimen-controls {
