@@ -928,6 +928,15 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
   background-image: url("../images/aspen/sheep-2.svg");
 }
 
+/* Three jumping sheep under the download button (from Figma, 445 × 180).
+   A background image, so the photo viewer leaves it alone. */
+.jumping-sheep {
+  width: min(445px, 100%);
+  aspect-ratio: 445 / 180;
+  margin: 36px auto 0;
+  background: url("../images/aspen/jumping-sheep.svg") center / contain no-repeat;
+}
+
 /* ---------- Aspen interactive type specimen ---------- */
 
 @font-face {
