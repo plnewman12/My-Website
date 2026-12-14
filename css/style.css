@@ -720,6 +720,15 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 .work-grid li { position: relative; width: 195px; height: 195px; }
 .work-grid img { width: 100%; height: 100%; object-fit: cover; }
 .work-grid .work-fox { width: 103.59%; height: 104.1%; max-width: none; object-fit: fill; }
+.work-grid a { display: block; width: 100%; height: 100%; transition: transform 200ms ease; }
+.work-grid a.has-shadow { box-shadow: 0 4px 4px rgb(0 0 0 / 0.25); }   /* the FOX image has its shadow built in */
+.work-grid a:hover,
+.work-grid a:focus-visible { transform: translateY(-4px); }
+.work-grid a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .work-grid a { transition: none; }
+  .work-grid a:hover, .work-grid a:focus-visible { transform: none; }
+}
 
 .button {
   display: block;
@@ -1089,7 +1098,6 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 
   /* Home work thumbnails: keep inside the screen with side margins */
   .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0 20px; }
-  .work-grid li { overflow: hidden; }
 
   /* Case-study titles shrink to fit narrow screens */
   .hero h1 { font-size: clamp(34px, 11vw, 52px); line-height: 1.4; }
