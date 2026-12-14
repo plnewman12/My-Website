@@ -509,7 +509,7 @@ figcaption,
 .category-page .lettering { transform: translateX(var(--dx, 0)); }
 
 .banner-list {
-  width: 480px;            /* Figma: 586px, scaled down */
+  width: 420px;            /* Figma: 586px, scaled down */
   max-width: 100%;
   margin: var(--mt, 0px) auto 0;
   padding: 0;
@@ -522,7 +522,7 @@ figcaption,
   position: relative;
   display: block;
   aspect-ratio: 586 / 276;
-  border-radius: 21px;
+  border-radius: 19px;
   box-shadow: 0 4px 4px rgb(0 0 0 / 0.25);
   overflow: hidden;
 }
