@@ -967,7 +967,7 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
   font-family: "Aspen", "Knewave", system-ui, sans-serif;
   font-size: var(--size, 64px);
   font-variant-ligatures: common-ligatures;
-  line-height: 1.15;
+  line-height: 0.95;
   text-transform: var(--case, none);
   overflow-wrap: anywhere;
   resize: none;
@@ -982,7 +982,7 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 
 .specimen-text:focus { outline: none; }
 
-.case-blocks .specimen-translation {
+.case-blocks .section .specimen-translation {
   margin: -4px 0 0;
   padding: 0 16px 10px;
   color: var(--caption);
@@ -990,9 +990,7 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
   font-style: italic;
 }
 
-.case-blocks .specimen-translation:empty { display: none; }
-
-.specimen:focus-within { box-shadow: 0 0 0 3px var(--page), 0 0 0 6px var(--ink); }
+.case-blocks .section .specimen-translation:empty { display: none; }
 
 .specimen-controls {
   display: flex;
@@ -1017,6 +1015,7 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 
 
 .specimen :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.specimen .specimen-text:focus-visible { outline: none; }
 
 /* Glyph explorer: big preview on the left, every character on the right */
 .glyphs {
