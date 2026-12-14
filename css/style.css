@@ -987,6 +987,27 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 .lightbox-prev { top: 50%; left: 12px; transform: translateY(-50%); }
 .lightbox-next { top: 50%; right: 12px; transform: translateY(-50%); }
 
+/* ---------- Large screens ----------
+   Every page is laid out in px on the 640px Figma frame. On wider screens
+   the header and page content are scaled up as a whole, so each layout keeps
+   its exact proportions but fills more of the screen. The photo viewer is
+   outside <main>, so it is not scaled. */
+
+@media (min-width: 1000px) {
+  body > header,
+  body > main { zoom: 1.25; }   /* 800px column */
+}
+
+@media (min-width: 1280px) {
+  body > header,
+  body > main { zoom: 1.5; }    /* 960px column */
+}
+
+@media (min-width: 1700px) {
+  body > header,
+  body > main { zoom: 1.75; }   /* 1120px column */
+}
+
 /* ---------- Small screens ---------- */
 
 @media (max-width: 639px) {
