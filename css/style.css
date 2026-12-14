@@ -912,6 +912,22 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 
 .case-blocks .prototype-button { margin-top: 42px; }
 
+/* Aspen section headings: a hand-drawn sheep after each, alternating */
+.theme-aspen .section > h2::after {
+  content: "";
+  display: inline-block;
+  width: 29px;
+  height: 34px;
+  margin-left: 10px;
+  vertical-align: -5px;
+  background: url("../images/aspen/sheep-1.svg") center / contain no-repeat;
+}
+
+.theme-aspen .section:nth-of-type(odd) > h2::after {
+  width: 41px;
+  background-image: url("../images/aspen/sheep-2.svg");
+}
+
 /* ---------- Aspen interactive type specimen ---------- */
 
 @font-face {
