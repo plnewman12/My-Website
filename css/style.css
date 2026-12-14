@@ -933,8 +933,8 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 .specimen-presets {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  padding: 12px 12px 0;
+  gap: 5px;
+  padding: 0 16px 12px;
 }
 
 .specimen-presets button,
@@ -947,6 +947,12 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
   font-weight: 600;
 }
 
+.specimen-presets button {
+  padding: 1px 9px;
+  border-width: 1.5px;
+  font-size: 12px;
+}
+
 .specimen [aria-pressed="true"] { background: var(--ink); color: var(--page); }
 
 .specimen-text {
@@ -954,7 +960,7 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
   width: 100%;
   min-height: 1.3em;
   margin: 0;
-  padding: 14px 16px 10px;
+  padding: 16px 16px 10px;
   border: 0;
   background: none;
   color: inherit;
@@ -978,7 +984,7 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 
 .case-blocks .specimen-translation {
   margin: -4px 0 0;
-  padding: 0 16px 12px;
+  padding: 0 16px 10px;
   color: var(--caption);
   font-size: 14px;
   font-style: italic;
