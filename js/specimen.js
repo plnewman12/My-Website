@@ -10,7 +10,6 @@
   const size = document.getElementById('tester-size');
   const sizeOut = document.getElementById('tester-size-out');
   const liga = document.getElementById('tester-liga');
-  const invert = document.getElementById('tester-invert');
   const presets = [...tester.querySelectorAll('[data-text]')];
   const cases = [...tester.querySelectorAll('[data-case]')];
 
@@ -48,10 +47,6 @@
 
   size.addEventListener('input', setSize);
   liga.addEventListener('change', () => text.classList.toggle('no-liga', !liga.checked));
-  invert.addEventListener('click', () => {
-    const on = tester.classList.toggle('is-inverted');
-    invert.setAttribute('aria-pressed', String(on));
-  });
 
   setSize();
   window.addEventListener('resize', fit);
@@ -62,7 +57,7 @@
   const sets = [
     ['Uppercase', 'ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÜÑÇ'],
     ['Lowercase', 'abcdefghijklmnopqrstuvwxyzáéíóúüñç'],
-    ['Digraphs', ['LL', 'DD', 'TT', 'TZ', 'TS', 'TX', 'RR', 'll', 'dd', 'tt', 'tz', 'tx', 'fi', 'fl']],
+    ['Ligatures', ['LL', 'DD', 'TT', 'TZ', 'TS', 'TX', 'RR', 'll', 'dd', 'tt', 'tz', 'tx', 'fi', 'fl']],
     ['Numbers', '0123456789'],
     ['Punctuation & symbols', '.,:;!?¿¡\'"“”-–—()[]{}/\\|&@#%*+=<>^~_$€£•'],
   ];
@@ -93,7 +88,7 @@
     set.className = 'glyph-set';
     set.innerHTML = `<h4>${title}</h4>`;
     const list = document.createElement('ul');
-    list.className = `glyph-grid${title === 'Digraphs' ? ' glyph-grid--wide' : ''}`;
+    list.className = `glyph-grid${title === 'Ligatures' ? ' glyph-grid--wide' : ''}`;
     glyphs.forEach((g) => {
       const li = document.createElement('li');
       const b = document.createElement('button');
