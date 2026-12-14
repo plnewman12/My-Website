@@ -1120,6 +1120,30 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
   .specimen, .glyph-grid button { transition: none; }
 }
 
+/* ---------- Back-to-top arrow at the foot of each project page ---------- */
+
+.to-top {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 48px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  color: var(--ink);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.to-top svg { width: 18px; height: auto; transition: transform 150ms ease; }
+.to-top:hover,
+.to-top:focus-visible { background: var(--ink); color: var(--page); }
+.to-top:hover svg { transform: translateY(-3px); }
+.to-top:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top, .to-top svg { transition: none; }
+}
+
 /* ---------- Photo gallery (UNR Improv) ---------- */
 
 .gallery ul {
@@ -1212,17 +1236,20 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 
 @media (min-width: 1000px) {
   body > header,
-  body > main { zoom: 1.1; }    /* 704px column */
+  body > main,
+  body > .to-top { zoom: 1.1; }    /* 704px column */
 }
 
 @media (min-width: 1280px) {
   body > header,
-  body > main { zoom: 1.25; }   /* 800px column */
+  body > main,
+  body > .to-top { zoom: 1.25; }   /* 800px column */
 }
 
 @media (min-width: 1700px) {
   body > header,
-  body > main { zoom: 1.4; }    /* 896px column */
+  body > main,
+  body > .to-top { zoom: 1.4; }    /* 896px column */
 }
 
 /* ---------- Small screens ---------- */
