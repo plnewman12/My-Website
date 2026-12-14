@@ -876,6 +876,7 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 }
 
 .case-blocks .board-items > img.cover { width: var(--w); }
+.case-blocks .board--exhibit .board-items > figure { margin: 0; }
 .case-blocks .poster-2 { rotate: -0.66deg; }
 
 /* FOX web banners: the caption sits under the square banner, mid-board */
