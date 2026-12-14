@@ -995,17 +995,17 @@ a.banner:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 
 @media (min-width: 1000px) {
   body > header,
-  body > main { zoom: 1.25; }   /* 800px column */
+  body > main { zoom: 1.15; }   /* 736px column */
 }
 
 @media (min-width: 1280px) {
   body > header,
-  body > main { zoom: 1.5; }    /* 960px column */
+  body > main { zoom: 1.35; }   /* 864px column */
 }
 
 @media (min-width: 1700px) {
   body > header,
-  body > main { zoom: 1.75; }   /* 1120px column */
+  body > main { zoom: 1.55; }   /* 992px column */
 }
 
 /* ---------- Small screens ---------- */
